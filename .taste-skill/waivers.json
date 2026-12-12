@@ -1,0 +1,9 @@
+[
+ { "check": "pinned", "target": "section#lineup", "reason": "client asked for the horizontal pizza lineup from the reference video; it is the page's dealt moment" },
+ { "check": "pinned", "target": "section#crave", "reason": "client asked for the scroll-scrubbed cheese-pull scene; it is the page's second dealt moment" },
+ { "check": "stagger", "target": "ol#flv-list", "reason": "right-to-left Arabic list: rows share one right edge, the left offsets are the natural ragged side" },
+ { "check": "stagger", "target": "form#bx-form", "reason": "right-to-left Arabic form: rows share one right edge, the left offsets are the natural ragged side" },
+ { "check": "stagger", "target": "ul#words-list", "reason": "right-to-left page: rows share one right edge, the left offsets are the natural ragged side" },
+ { "check": "effect-kind", "target": "section#crave", "reason": "the cheese-pull scene was requested by the client and is the restaurant's signature moment" },
+ { "check": "button-styles", "target": "(the page)", "reason": "buttons take each flavour's own palette by design; one shape, one height, one label size" }
+]

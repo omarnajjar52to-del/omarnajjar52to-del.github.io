@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#C8102E">
+  <title>فورنو | بيتزا مخبوزة بالنار</title>
+  <meta name="claude:search" content="A bilingual Arabic and English website for FORNO pizza. Each pizza takes over the screen with its own colour, a giant condensed word and a huge spinning pizza; visitors swipe between flavours, scroll a horizontal lineup, watch a cheese pull, build their own pizza and order from the menu. Bold poster-style food landing page, like a premium pizza brand site.">
+  <meta name="description" content="فورنو — بيتزا بعجينة مختمرة على مهل ومكونات طازجة، تُخبز عند الطلب. تصفح القائمة وجهّز طلبك.">
+  <meta property="og:title" content="فورنو | بيتزا مخبوزة بالنار">
+  <meta property="og:description" content="عجينة مختمرة على مهل، صلصة طماطم غنية، ومكونات طازجة. تصفح القائمة وجهّز طلبك.">
+  <meta property="og:image" content="assets/margherita.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317382A'/%3E%3Cpath d='M12 50V34a20 20 0 0 1 40 0v16' fill='none' stroke='%23E9A23B' stroke-width='6'/%3E%3Ccircle cx='32' cy='40' r='9' fill='%23D63A22'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/margherita-top.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v4.css">
+</head>
+<body>
+  <a class="skip-link" href="#menu" data-i18n="skip">انتقل إلى القائمة</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="FORNO">
+        <svg class="wordmark-arch" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V17a11 11 0 0 1 22 0v11"/><circle cx="16" cy="21" r="4.5"/></svg>
+        <span>FORNO</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#flavors" data-t="navFlavors">النكهات</a>
+        <a href="#menu" data-i18n="navMenu">القائمة</a>
+        <a href="#build" data-t="navBuild">اصنع بيتزتك</a>
+      </nav>
+      <div class="header-actions">
+        <button class="lang-btn" id="lang-btn" type="button" lang="en">EN</button>
+        <button class="cart-btn" id="header-cart" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span data-i18n="cart">السلة</span>
+          <b class="count" data-cart-count>0</b>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="flv" id="flavors" aria-roledescription="carousel" aria-labelledby="flv-name">
+      <div class="flv-bg" aria-hidden="true"></div>
+      <div class="flv-glow" aria-hidden="true"></div>
+      <p class="flv-kicker"><span class="k-brand" data-t="h1">بيتزا فورنو على نار الحطب</span><span class="k-sep" aria-hidden="true"> · </span><span class="k-flavour" id="flv-kicker"></span></p>
+      <h1 class="flv-word-wrap"><span class="sr-only" data-t="h1">بيتزا فورنو على نار الحطب</span><span class="flv-word" id="flv-word" aria-hidden="true">FORNO</span></h1>
+      <svg class="flv-orbit" viewBox="-110 -110 220 220" aria-hidden="true">
+        <circle r="100" class="orb-track"/>
+        <circle r="100" class="orb-prog" id="orb-prog" pathLength="100"/>
+        <g id="orb-dot"><circle cx="0" cy="-100" r="2.6" class="orb-dot"/></g>
+      </svg>
+      <div class="flv-pizza-wrap" aria-hidden="true"><div class="flv-spin" id="flv-spin"><img class="flv-pizza" id="flv-pizza" src="assets/margherita-top.webp" alt="" width="900" height="900"></div></div>
+      <div class="flv-ings" id="flv-ings" aria-hidden="true"></div>
+      <h2 class="sr-only" data-t="navFlavors">النكهات</h2>
+      <div class="flv-info">
+        <div class="flv-num"><b id="flv-n">01</b><span id="flv-total">/ 04</span></div>
+        <h3 class="flv-name" id="flv-name"></h3>
+        <p class="flv-desc" id="flv-desc"></p>
+        <div class="flv-cta">
+          <button class="pill pill-solid" type="button" id="flv-add"></button>
+          <button class="pill pill-line" type="button" id="flv-more" data-t="details">التفاصيل</button>
+        </div>
+      </div>
+      <div class="flv-nav">
+        <div class="flv-thumbs" id="flv-thumbs" role="tablist"></div>
+        <ol class="flv-list" id="flv-list"></ol>
+      </div>
+      <div class="flv-arrows">
+        <button type="button" class="arrow" id="flv-prev" data-t-aria="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="arrow" id="flv-next" data-t-aria="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+
+    <section class="hz" id="lineup" aria-labelledby="hz-title">
+      <div class="hz-track" id="hz-track">
+        <article class="hz-panel hz-intro">
+          <h2 id="hz-title" class="hz-big"><span data-t="hz1">أربع بيتزا.</span><span data-t="hz2">ولا لقمة</span><span data-t="hz3">مملّة.</span></h2>
+          <p class="hz-hint" data-t="hzHint">مرّر لتكتشفها</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="crave" id="crave" aria-labelledby="crave-title">
+      <canvas class="crave-canvas" id="pizza-canvas" aria-hidden="true"></canvas>
+      <div class="crave-vignette" aria-hidden="true"></div>
+      <div class="crave-head">
+        <p class="crave-kicker" data-t="craveKicker">التجربة</p>
+        <h2 class="crave-title" id="crave-title" data-t="craveTitle">هكذا تبدو الرغبة.</h2>
+      </div>
+      <ol class="crave-steps" aria-label="">
+        <li class="cs"><b>01</b><span data-t="cs1">نقطّعها وهي ساخنة</span></li>
+        <li class="cs"><b>02</b><span data-t="cs2">نفصل القطع على مهل</span></li>
+        <li class="cs"><b>03</b><span data-t="cs3">والجبن يرفض أن ينقطع</span></li>
+      </ol>
+      <div class="crave-progress" aria-hidden="true"><i id="crave-bar"></i></div>
+      <a class="crave-cta pill" href="#menu" data-t="orderNow">اطلبها الآن</a>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+    </section>
+
+    <section class="build" id="build" aria-labelledby="build-title">
+      <div class="build-wrap">
+        <header class="build-head">
+          <p class="build-kicker" data-t="buildKicker">اصنع بيتزتك</p>
+          <h2 class="build-title" id="build-title" data-t="buildTitle">عجينتك. قواعدك.</h2>
+          <p class="build-sub" data-t="buildSub">اختر البيتزا والحجم والحافة والإضافات، ونخبزها كما تحب.</p>
+        </header>
+        <div class="build-grid">
+          <div class="bx-stage" aria-hidden="true">
+            <svg class="bx-ring" viewBox="-110 -110 220 220"><circle r="104"/><circle r="104" class="bx-ring-tick" pathLength="100"/></svg>
+            <div class="bx-size"><span id="bx-cm">35</span> cm</div>
+            <div class="bx-plate" id="bx-plate"></div>
+            <div class="bx-crust" id="bx-crust"></div>
+            <div class="bx-pizza" id="bx-pizza"><img id="bx-img" src="assets/margherita-top.webp" alt="" width="900" height="900"></div>
+            <div class="bx-cheese" id="bx-cheese"></div>
+            <div class="bx-orbit" id="bx-orbit"></div>
+          </div>
+          <form class="bx-form" id="bx-form" novalidate></form>
+        </div>
+      </div>
+    </section>
+
+    <section class="words" id="words" aria-labelledby="words-title">
+      <h2 class="sr-only" id="words-title" data-t="wordsTitle">اختر مزاجك</h2>
+      <ul class="words-list" id="words-list"></ul>
+      <img class="words-follow" id="words-img" src="assets/margherita-top.webp" alt="" aria-hidden="true">
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="menu-head">
+          <h2 id="menu-title" data-i18n="menuTitle">قائمة الطعام</h2>
+          <p data-i18n="menuIntro">من أول قطعة بيتزا حتى آخر لقمة حلوة. اضغط على أي صنف لترى مكوناته.</p>
+        </div>
+      </div>
+      <div class="tabs-bar">
+        <div class="wrap">
+          <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="menu-grid" id="menu-grid"></div>
+        <div class="menu-end"><button class="pill menu-cta" type="button" id="menu-cta" data-t="finish">أكمل طلبك</button></div>
+        <p class="menu-note" data-i18n="menuNote">القائمة والأسعار تجريبية، بالدينار العراقي.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-word" aria-hidden="true"><span>F</span><span>O</span><span>R</span><span>N</span><span>O</span></p>
+      <div class="footer-row">
+        <span>© <span id="year"></span> FORNO Pizza</span>
+        <span data-i18n="footerLine">صُنعت بالنار، وقُدّمت بمحبة.</span>
+        <a href="#top" data-i18n="backTop">العودة للأعلى</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Mobile">
+    <a href="#flavors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-8Z"/></svg><span data-i18n="navHome">الرئيسية</span></a>
+    <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9"/></svg><span data-i18n="navMenu">القائمة</span></a>
+    <a href="#build"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="10" cy="10" r="1.3"/><circle cx="14.5" cy="13" r="1.3"/><circle cx="10.5" cy="15" r="1"/></svg><span data-t="navBuild">اصنع بيتزتك</span></a>
+    <button type="button" class="mobile-cart" id="mobile-cart"><span data-i18n="cart">السلة</span> <b class="count" data-cart-count>0</b></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="item-dialog" id="item-dialog" data-lenis-prevent aria-labelledby="item-name">
+    <form method="dialog" class="dialog-close-form"><button class="close-btn" aria-label="Close" data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    <div class="item-visual"><img id="item-img" src="" alt=""></div>
+    <div class="item-body">
+      <p class="item-cat" id="item-cat"></p>
+      <h2 id="item-name"></h2>
+      <p class="item-desc" id="item-desc"></p>
+      <h3 class="item-sub" data-i18n="ingredients">المكونات</h3>
+      <ul class="chips chips-small" id="item-ingredients"></ul>
+      <div class="item-foot">
+        <div class="qty" role="group" aria-label="Quantity" data-i18n-aria="quantity">
+          <button type="button" id="qty-minus" aria-label="−">−</button>
+          <output id="qty-out">1</output>
+          <button type="button" id="qty-plus" aria-label="+">+</button>
+        </div>
+        <button class="btn btn-primary btn-wide" type="button" id="item-add"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="drawer-head">
+      <h2 id="cart-title" data-i18n="cartTitle">طلبك</h2>
+      <form method="dialog"><button class="close-btn" aria-label="Close" data-i18n-aria="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    </div>
+    <div class="drawer-body" data-lenis-prevent>
+      <div class="cart-lines" id="cart-lines"></div>
+      <div class="cart-total"><span data-i18n="total">المجموع</span><strong id="cart-total">0</strong></div>
+      <form class="checkout" id="checkout">
+        <h3 data-i18n="checkout">تفاصيل الطلب</h3>
+        <div class="field-row">
+          <label><span data-i18n="name">الاسم</span><input id="f-name" required autocomplete="name"></label>
+          <label><span data-i18n="phone">رقم الهاتف</span><input id="f-phone" type="tel" required autocomplete="tel" dir="ltr"></label>
+        </div>
+        <fieldset class="service">
+          <legend data-i18n="method">طريقة الاستلام</legend>
+          <label><input type="radio" name="service" value="pickup" checked><span data-i18n="pickup">استلام من المطعم</span></label>
+          <label><input type="radio" name="service" value="delivery"><span data-i18n="delivery">توصيل</span></label>
+        </fieldset>
+        <label id="address-wrap" hidden><span data-i18n="address">عنوان التوصيل</span><input id="f-address" autocomplete="street-address"></label>
+        <label><span data-i18n="notes">ملاحظات (اختياري)</span><textarea id="f-notes" rows="2"></textarea></label>
+        <button class="btn btn-primary btn-wide" type="submit" id="place-order" data-i18n="prepare">احفظ الطلب وانسخه</button>
+        <p class="fine" data-i18n="disclaimer">يُحفظ الطلب على هذا الجهاز فقط ولا يُرسل تلقائيًا إلى المطعم. بعد الحفظ تُنسخ تفاصيله لترسلها بنفسك.</p>
+      </form>
+      <div class="order-result" id="order-result" role="status" hidden></div>
+      <details class="history">
+        <summary data-i18n="history">طلبات سابقة على هذا الجهاز</summary>
+        <div id="history-list"></div>
+      </details>
+    </div>
+  </dialog>
+
+  
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/SplitText.min.js"></script>
+  <script src="js/vendor/CustomEase.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/flavors.js"></script>
+  <script src="js/sections.js"></script>
+</body>
+</html>
