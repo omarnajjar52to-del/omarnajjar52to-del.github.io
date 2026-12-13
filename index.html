@@ -14,7 +14,7 @@
   <link rel="preload" href="assets/margherita-top.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/v4.css">
-  <link rel="stylesheet" href="css/studio.css?v=2">
+  <link rel="stylesheet" href="css/studio.css?v=4">
   <link rel="preload" href="assets/fonts/bahij-black.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -28,7 +28,6 @@
       <nav class="main-nav" aria-label="Main">
         <a href="#flavors" data-t="navFlavors">النكهات</a>
         <a href="#menu" data-i18n="navMenu">القائمة</a>
-        <a href="#build" data-t="navBuild">اصنع بيتزتك</a>
       </nav>
       <div class="header-actions">
         <button class="lang-btn" id="lang-btn" type="button" lang="en">EN</button>
@@ -101,27 +100,7 @@
       <div class="burst" id="burst" aria-hidden="true"></div>
     </section>
 
-    <section class="build" id="build" aria-labelledby="build-title">
-      <div class="build-wrap">
-        <header class="build-head">
-          <p class="build-kicker" data-t="buildKicker">اصنع بيتزتك</p>
-          <h2 class="build-title" id="build-title" data-t="buildTitle">عجينتك. قواعدك.</h2>
-          <p class="build-sub" data-t="buildSub">اختر البيتزا والحجم والحافة والإضافات، ونخبزها كما تحب.</p>
-        </header>
-        <div class="build-grid">
-          <div class="bx-stage" aria-hidden="true">
-            <svg class="bx-ring" viewBox="-110 -110 220 220"><circle r="104"/><circle r="104" class="bx-ring-tick" pathLength="100"/></svg>
-            <div class="bx-size"><span id="bx-cm">35</span> cm</div>
-            <div class="bx-plate" id="bx-plate"></div>
-            <div class="bx-crust" id="bx-crust"></div>
-            <div class="bx-pizza" id="bx-pizza"><img id="bx-img" src="assets/margherita-top.webp" alt="" width="900" height="900"></div>
-            <div class="bx-cheese" id="bx-cheese"></div>
-            <div class="bx-orbit" id="bx-orbit"></div>
-          </div>
-          <form class="bx-form" id="bx-form" novalidate></form>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="words" id="words" aria-labelledby="words-title">
       <h2 class="sr-only" id="words-title" data-t="wordsTitle">اختر مزاجك</h2>
@@ -163,12 +142,36 @@
   <nav class="mobile-bar" aria-label="Mobile">
     <a href="#flavors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-8Z"/></svg><span data-i18n="navHome">الرئيسية</span></a>
     <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9"/></svg><span data-i18n="navMenu">القائمة</span></a>
-    <a href="#build"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="10" cy="10" r="1.3"/><circle cx="14.5" cy="13" r="1.3"/><circle cx="10.5" cy="15" r="1"/></svg><span data-t="navBuild">اصنع بيتزتك</span></a>
     <button type="button" class="mobile-cart" id="mobile-cart"><span data-i18n="cart">السلة</span> <b class="count" data-cart-count>0</b></button>
   </nav>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <dialog id="pizza-order" aria-labelledby="build-title" data-lenis-prevent>
+<form method="dialog" class="dialog-close-form"><button class="close-btn" aria-label="Close" data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+<section class="build" id="build" aria-labelledby="build-title">
+      <div class="build-wrap">
+        <header class="build-head">
+          <p class="build-kicker" data-t="buildKicker">اصنع بيتزتك</p>
+          <h2 class="build-title" id="build-title" data-t="buildTitle">عجينتك. قواعدك.</h2>
+          <p class="build-sub" data-t="buildSub">اختر البيتزا والحجم والحافة والإضافات، ونخبزها كما تحب.</p>
+        </header>
+        <div class="build-grid">
+          <div class="bx-stage" aria-hidden="true">
+            <svg class="bx-ring" viewBox="-110 -110 220 220"><circle r="104"/><circle r="104" class="bx-ring-tick" pathLength="100"/></svg>
+            <div class="bx-size"><span id="bx-cm">35</span> cm</div>
+            <div class="bx-plate" id="bx-plate"></div>
+            <div class="bx-crust" id="bx-crust"></div>
+            <div class="bx-pizza" id="bx-pizza"><img id="bx-img" src="assets/margherita-top.webp" alt="" width="900" height="900"></div>
+            <div class="bx-cheese" id="bx-cheese"></div>
+            <div class="bx-orbit" id="bx-orbit"></div>
+          </div>
+          <form class="bx-form" id="bx-form" novalidate></form>
+        </div>
+      </div>
+    </section>
+  </dialog>
   <dialog class="item-dialog" id="item-dialog" data-lenis-prevent aria-labelledby="item-name">
     <form method="dialog" class="dialog-close-form"><button class="close-btn" aria-label="Close" data-i18n-aria="close">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
@@ -179,7 +182,7 @@
       <p class="item-desc" id="item-desc"></p>
       <h3 class="item-sub" data-i18n="ingredients">المكونات</h3>
       <ul class="chips chips-small" id="item-ingredients"></ul>
-      <div id="personal" hidden></div><div class="item-foot">
+      <div class="item-foot">
         <div class="qty" role="group" aria-label="Quantity" data-i18n-aria="quantity">
           <button type="button" id="qty-minus" aria-label="−">−</button>
           <output id="qty-out">1</output>
@@ -229,8 +232,8 @@
   <script src="js/vendor/CustomEase.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/menu-data.js"></script>
-  <script src="js/app.js?v=2"></script>
-  <script src="js/flavors.js?v=2"></script>
-  <script src="js/sections.js?v=2"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/flavors.js?v=4"></script>
+  <script src="js/sections.js?v=3"></script>
 </body>
 </html>

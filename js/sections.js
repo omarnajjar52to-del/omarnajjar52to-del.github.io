@@ -122,7 +122,7 @@
   const SIZES = [{ id: 's', cm: 25, d: -3000, sc: .78 }, { id: 'm', cm: 30, d: 0, sc: .89 }, { id: 'l', cm: 35, d: 4000, sc: 1 }];
   const CRUSTS = [{ id: 'classic', p: 0 }, { id: 'thin', p: 0 }, { id: 'stuffed', p: 2000 }];
   const EXTRAS = [{ id: 'cheese', p: 1500 }, { id: 'pepperoni', p: 1500 }, { id: 'chicken', p: 2000 }, { id: 'mushroom', p: 1000 }, { id: 'olive', p: 1000 }, { id: 'chili', p: 500 }, { id: 'basil', p: 500 }];
-  window.pizzaOptions={SIZES,CRUSTS,EXTRAS,TS};
+
   const st = { base: 'margherita', size: 'l', crust: 'classic', extras: new Set(), qty: 1 };
   const stage = $('.bx-stage'), form = $('#bx-form'), img = $('#bx-img');
   // wrap the photo: outer spins forever, the photo itself handles swaps
@@ -192,11 +192,13 @@
     requestAnimationFrame(() => $$('.bx-form .seg').forEach(w => moveThumb(w, true)));
     priceShown = null; refresh();
   }
+  let baseAnimation;
   function swapBase(key) {
     st.base = key;
     if (reduce) { img.src = TOP(key); refresh(); return; }
     gsap.killTweensOf(img);
-    gsap.timeline()
+    baseAnimation?.kill();
+    baseAnimation=gsap.timeline()
       .to(img, { rotation: '+=70', scale: .92, opacity: 0, filter: 'blur(3px)', duration: .22, ease: 'inOut' })
       .add(() => { img.src = TOP(key); })
       .fromTo(img, { rotation: -90, scale: 1.05, opacity: 0, filter: 'blur(4px)' }, { rotation: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: .7, ease: 'out' });
@@ -264,6 +266,7 @@
       en: [`${MENU[st.base].en[0]}, ${TS.en.yours}`, desc('en').join(', '), [MENU[st.base].en[0], ...desc('en')].join('|')] };
     try { const saved = JSON.parse(localStorage.getItem('forno-custom') || '{}'); saved[key] = MENU[key]; localStorage.setItem('forno-custom', JSON.stringify(saved)); } catch (err) {}
     APP.addToCart(key, st.qty, img);
+    order.close();
   });
 
   // Taste: the builder is shown at rest (no fade or rise on scroll-in)
@@ -274,17 +277,33 @@
     $$('#crave [data-t], #build [data-t], .site-header [data-t], .mobile-bar [data-t]').forEach(n => { const v = TS[lang()][n.dataset.t]; if (typeof v === 'string') n.textContent = v; });
   }
   document.addEventListener('forno:lang', () => {
-    crave._split && crave._split.revert(); $('#build')._split && $('#build')._split.revert();
+    crave._split && crave._split.revert(); 
     applyText(); buildForm(); badges();
     if (!reduce) {
       crave._split = SplitText.create('.crave-title', { type: 'words', mask: 'words' });
-      $('#build')._split = SplitText.create('.build-title', { type: 'words', mask: 'words' });
+
     }
     ScrollTrigger.refresh();
   });
 
   /* =================== start =================== */
-  applyText(); buildForm(); setSize(SIZES[2], true);
+  applyText();
+  const order = $('#pizza-order');
+  window.openPizzaOrder = key => {
+    Object.assign(st,{base:key,size:'m',crust:'classic',qty:1,extras:new Set()});
+    baseAnimation?.kill();
+    live.clear();
+    $('#bx-orbit').replaceChildren();
+    gsap.killTweensOf(img);
+    gsap.set(img,{rotation:0,opacity:1,scale:1,filter:'none'});
+    img.src=TOP(key);
+    order.showModal();
+    buildForm();
+    setSize(SIZES[1],true);
+    gsap.killTweensOf('#bx-crust, #bx-cheese');
+    gsap.set('#bx-crust, #bx-cheese',{opacity:0});
+    order.scrollTop=0;
+  };
   if (!reduce) { craveScroll(); builderScroll(); }
   addEventListener('resize', () => { $$('.bx-form .seg').forEach(w => moveThumb(w, true)); badges(); }, { passive: true });
   document.fonts && document.fonts.ready.then(() => { $$('.bx-form .seg').forEach(w => moveThumb(w, true)); ScrollTrigger.refresh(); });

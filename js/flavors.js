@@ -220,6 +220,17 @@
       const b = p.querySelector('.pill'); b.textContent = t('add'); b.setAttribute('aria-label', `${t('add')}: ${name}`);
       b.addEventListener('click', () => APP && APP.openItem(f.key));
       p.querySelector('img').src = TOP(f.key);
+      const stage = p.querySelector('.hz-pizza');
+      const pie = document.createElement('div');
+      pie.className = 'pie-float';
+      pie.append(stage.querySelector('img'));
+      stage.append(pie);
+      [[4,14,21,-24],[89,9,16,28],[102,46,14,-12],[91,85,22,32],[5,81,17,-42],[-3,48,12,16]].forEach(([x,y,size,angle],j)=>{
+        const piece = sprite(f.ings[j]);
+        piece.setAttribute('aria-hidden','true');
+        piece.style.cssText = `left:${x}%;top:${y}%;--s:${size}%;--angle:${angle}deg;--delay:-${j*.93}s;--period:${3.3+j*.31}s`;
+        stage.append(piece);
+      });
       track.append(p);
     });
   }
