@@ -40,7 +40,7 @@
       kicker: { ar: 'الأصل الإيطالي', en: 'THE ITALIAN ORIGINAL' }, ings: ['basil', 'tomato', 'mozz', 'basil', 'cherry', 'mozz', 'basil', 'tomato'] },
     { key: 'pepperoni', word: 'INFERNO', en2: 'Pepperoni Inferno', mood: 'Spicy', moodAr: 'حارّة', bg: '#3A120C', fword: '#EBCBA3', ink: '#FBEBDD', shade: '#1A0604', acc: '#FF6A3D',
       kicker: { ar: 'ارفع الحرارة', en: 'TURN UP THE HEAT' }, ings: ['pepperoni', 'chili', 'chili', 'pepperoni', 'basil', 'chili', 'pepperoni', 'chili'] },
-    { key: 'fourcheese', word: 'CHEESY', en2: 'Four Cheese Fantasy', mood: 'Extra cheesy', moodAr: 'جبنة مضاعفة', bg: '#F0D79C', fword: '#7A4612', ink: '#3A2210', shade: '#4E2A08', acc: '#C8102E',
+    { key: 'fourcheese', word: 'CHEESY', en2: 'Four Cheese Fantasy', mood: 'Extra cheesy', moodAr: 'جبنة مضاعفة', bg: '#794115', fword: '#FFE6A3', ink: '#FFF5E2', shade: '#4E2A08', acc: '#C8102E',
       kicker: { ar: 'صُنعت لتذوب', en: 'MADE TO MELT' }, ings: ['cheese', 'mozz', 'cheese', 'cheese', 'mozz', 'cheese', 'mozz', 'cheese'] },
     { key: 'chicken', word: 'FRESH', en2: 'Chicken Pesto', mood: 'Fresh', moodAr: 'طازجة', bg: '#1E5236', fword: '#CFE8C2', ink: '#F1F8EC', shade: '#0C2818', acc: '#F2C94C',
       kicker: { ar: 'الطزاجة في كل قطعة', en: 'FRESHNESS IN EVERY SLICE' }, ings: ['basil', 'cherry', 'chicken', 'basil', 'chicken', 'cherry', 'basil', 'chicken'] }
@@ -104,7 +104,7 @@
     const W = root.clientWidth, H = root.clientHeight, made = [];
     ING_SPOTS.forEach(([x, y, d], i) => {
       if (small() && i > 5) return;
-      const s = sprite(f.ings[i % f.ings.length], Math.round((small() ? 26 : 44) * d + rand(-4, 8)));
+      const s = sprite(f.ings[i % f.ings.length], Math.round((small() ? 40 : 75) * d + rand(-4, 8)));
       s.style.left = x + '%'; s.style.top = y + '%'; ingBox.append(s); made.push(s);
       const cx = W / 2 - x / 100 * W, cy = H * .78 - y / 100 * H;
       gsap.set(s, { x: fromCenter ? cx * .35 : rand(-30, 30), y: fromCenter ? cy * .35 : -40, scale: .6, rotation: rand(-90, 90), opacity: 0 });

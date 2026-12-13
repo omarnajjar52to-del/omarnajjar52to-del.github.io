@@ -254,18 +254,6 @@ html[lang=en] .menu-head h2{font:400 clamp(60px,8vw,130px)/.9 var(--cond);text-t
 .fl{position:absolute;left:var(--x0);top:var(--y0);width:var(--z);height:var(--z);border-radius:50%;background:rgba(255,250,238,.95);filter:blur(var(--b,0px));animation:flour var(--d) cubic-bezier(.1,.7,.2,1) forwards}
 @keyframes flour{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.25);opacity:0}}
 .ing{position:absolute;display:block;width:var(--s,26px);height:var(--s,26px)}
-.ing-basil{width:calc(var(--s,26px) * 1.5);border-radius:0 100% 0 100%;background:linear-gradient(135deg,#55a646,#1d5a22);box-shadow:inset 2px 2px 4px rgba(255,255,255,.18)}
-.ing-basil::after{content:"";position:absolute;left:12%;right:12%;top:48%;height:1.5px;background:rgba(210,255,190,.55);transform:rotate(-33deg)}
-.ing-tomato,.ing-cherry{border-radius:50%;background:radial-gradient(circle,#FFC2A8 0 11%,transparent 12%),conic-gradient(#E3402A 0 15%,#FF9C80 15% 17%,#E3402A 17% 32%,#FF9C80 32% 34%,#E3402A 34% 49%,#FF9C80 49% 51%,#E3402A 51% 66%,#FF9C80 66% 68%,#E3402A 68% 83%,#FF9C80 83% 85%,#E3402A 85%);box-shadow:inset 0 0 0 3px #B8261A}
-.ing-cherry{--s:18px}
-.ing-pepperoni{border-radius:50%;background:radial-gradient(circle at 30% 35%,rgba(255,210,190,.65) 0 6%,transparent 7%),radial-gradient(circle at 66% 62%,rgba(255,210,190,.5) 0 5%,transparent 6%),radial-gradient(circle at 40% 72%,rgba(110,15,8,.6) 0 7%,transparent 8%),radial-gradient(circle,#C9351F,#8A1A0E);box-shadow:inset 0 -3px 5px rgba(0,0,0,.35)}
-.ing-mozz{border-radius:46% 54% 40% 60%/55% 40% 60% 45%;background:radial-gradient(circle at 35% 30%,#fff,#F8EED4 65%,#E6CE96)}
-.ing-cheese{border-radius:5px;background:radial-gradient(circle at 30% 30%,#D9A93A 0 9%,transparent 10%),radial-gradient(circle at 70% 64%,#D9A93A 0 12%,transparent 13%),linear-gradient(135deg,#FFE793,#F2C24A)}
-.ing-chili{width:calc(var(--s,26px) * .55);height:calc(var(--s,26px) * .35);border-radius:40%;background:#D8261A}
-.ing-chicken{width:calc(var(--s,26px) * 1.5);height:calc(var(--s,26px) * .8);border-radius:9px;background:repeating-linear-gradient(110deg,#DDA86C 0 7px,#7B4A22 7px 9px);box-shadow:inset 0 -3px 5px rgba(0,0,0,.25)}
-.ing-olive{border-radius:50%;background:radial-gradient(circle,transparent 0 26%,#2E2B24 28% 62%,#4a463b 64% 100%);box-shadow:inset 0 0 0 2px #1d1b16}
-.ing-mushroom{width:calc(var(--s,26px) * 1.2);border-radius:55% 55% 30% 30%/70% 70% 30% 30%;background:linear-gradient(180deg,#E2CDAE,#B8946A);box-shadow:inset 0 -3px 0 #8a6a45}
-.ing-mushroom::after{content:"";position:absolute;left:38%;right:38%;top:60%;bottom:-30%;border-radius:4px;background:#D9C2A0}
 
 @media (max-width:760px){
   .crave-title{font-size:clamp(40px,11vw,64px)}

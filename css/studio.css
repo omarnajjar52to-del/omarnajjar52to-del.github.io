@@ -1,0 +1,58 @@
+:root{--body:Plex,Arial,sans-serif;--display:BahijDisplay,Bricolage,Plex,sans-serif}
+html[lang=en]{--body:Plex,Arial,sans-serif}
+:lang(ar):is(h2,h3,button,p,label,summary,.pill,.main-nav a,.chip,.base,.badge){letter-spacing:normal}
+button,input,textarea,select{font-family:var(--body)}
+.flv-bg{background:linear-gradient(0deg,#100705ef,transparent 65%,#130807b8),linear-gradient(color-mix(in srgb,var(--fbg) 35%,transparent),transparent),url(../assets/oven.webp) center/cover}
+.flv{color:#fff6eb}
+.flv-word{color:#fff1d7;text-shadow:0 5px 25px #14080080}
+.flv-glow{opacity:.35}
+.flv-kicker{color:#fff;opacity:1}
+.flv-desc{font-size:16px;opacity:1}
+.flv-name{font-size:clamp(30px,2.8vw,46px)!important}
+.flv-info{max-width:min(28vw,360px)}
+.flv-cta .pill-line{color:white;border-color:#fff9;background:#180d0788}
+.flv-cta .pill-solid{background:#ffca70;color:#261302}
+.ing{background:center/contain no-repeat}
+.chip .ing,.badge .ing{--s:25px;flex:none}
+.bx-plate,.dish-plate,.item-visual{background:#241c17 url(../assets/slate.webp) center/cover}
+.dish-plate img{width:91%;height:91%;filter:drop-shadow(0 12px 10px #0009)}
+.dish-plate{box-shadow:0 12px 22px -16px #34180599}
+.dish-line h3{font-size:clamp(20px,1.85vw,30px)!important}
+.dish-body{display:flex;flex:1;flex-direction:column}
+.dish-desc{line-height:1.75;margin-bottom:14px}
+.dish-add{margin-top:auto}
+.dish-price{color:#a42c16}
+@media(max-width:760px){
+.flv-info{max-width:66vw;background:#170c07c9;backdrop-filter:blur(14px);color:#fff}
+.flv-name{font-size:25px!important}
+.flv-desc{font-size:14px}
+.flv-cta{flex-wrap:wrap;gap:6px}
+.flv-cta .pill{font-size:13px;padding:10px 12px}
+.dish-line{flex-wrap:wrap;gap:4px}
+.dish-price{font-size:14px}
+.dish-desc{font-size:13px}
+}
+.ing-basil{background-image:url(../assets/basil.webp)}
+.ing-tomato{background-image:url(../assets/tomato.webp)}
+.ing-mozz{background-image:url(../assets/mozz.webp)}
+.ing-cherry{background-image:url(../assets/cherry.webp)}
+.ing-pepperoni{background-image:url(../assets/pepperoni.webp)}
+.ing-chili{background-image:url(../assets/chili.webp)}
+.ing-cheese{background-image:url(../assets/cheese.webp)}
+.ing-chicken{background-image:url(../assets/chicken.webp)}
+.ing-mushroom{background-image:url(../assets/mushroom.webp)}
+.ing-olive{background-image:url(../assets/olive.webp)}
+@media(max-width:760px){
+:root{--ptop:30%;--psize:min(98vw,53svh)}
+.flv-word-wrap{top:calc(var(--header) + 45px)}
+.flv-nav{padding:9px}
+.flv-info{width:calc(100% - 108px);max-width:420px;bottom:90px}
+.flv-num b{font-size:26px}
+.flv-name{margin:4px 0}
+.flv-cta{margin-top:10px}
+.flv-info,.flv-nav{background:rgba(24,13,8,.88)}
+}
+@media(min-width:761px) and (max-width:1100px){
+.flv-info{max-width:340px;background:#160b08ce;padding:18px;border-radius:22px}
+.flv-arrows{top:43%}
+}
