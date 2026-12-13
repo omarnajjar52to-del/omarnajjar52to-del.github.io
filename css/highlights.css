@@ -1,0 +1,84 @@
+/* The flavour picker */
+#words{padding-block:clamp(42px,6vw,90px);background:radial-gradient(ellipse at 75% 0,#e71f36,#b60824 74%);color:#fff3da}
+#words-title{font:400 clamp(38px,6.3vw,92px)/1.2 var(--display);margin:0 0 25px}
+#words-title:before{content:'FORNO   /   04';display:block;direction:ltr;text-align:left;font:800 13px Bricolage;letter-spacing:.18em;color:#ffce74;margin-bottom:9px}
+[dir=rtl] #words-title:before{text-align:right}
+#words-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,24px)}
+#words-list li{min-width:0;container-type:inline-size}
+#words-list .wl{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8cqw;height:145cqw;border:1px solid #fff3;border-radius:9cqw;background:linear-gradient(155deg,#930e20,#480812);box-shadow:0 15px 25px -16px #42040fcc;transition:transform .35s}
+#words-list li:nth-child(2) .wl{background:linear-gradient(155deg,#421511,#190906)}
+#words-list li:nth-child(3) .wl{background:linear-gradient(155deg,#ffc764,#f18527);color:#391405}
+#words-list li:nth-child(4) .wl{background:linear-gradient(155deg,#236046,#092d22)}
+.pick-num{font:400 8cqw/1 var(--cond);direction:ltr;display:flex;gap:3cqw;align-items:center}
+.pick-num:after{content:'';background:currentColor;height:1px;width:15cqw}
+#words-list strong{font:400 14cqw/1.3 var(--display);margin-top:3cqw;white-space:nowrap}
+html[lang=en] #words-list strong{font:400 13cqw/1.32 Anton;text-transform:uppercase}
+.pick-sub{font:700 8cqw/1.3 Bahij,Plex,sans-serif}
+#words-list img{position:absolute;top:36%;width:87%;height:auto;left:6.5%;filter:drop-shadow(0 4cqw 4cqw #21030088);transition:transform .75s cubic-bezier(.2,.75,.25,1)}
+.pick-price,.pick-plus{position:absolute;bottom:6cqw;z-index:1}
+.pick-price{inset-inline-start:6cqw;direction:ltr;font:400 8cqw/1 Anton;color:#fff;background:#200c08;padding:3cqw 4cqw;border-radius:8cqw}
+[dir=rtl] .pick-price{right:6cqw;left:auto}
+.pick-plus{inset-inline-end:6cqw;border-radius:50%;background:#fff5df;color:#30120b;width:19cqw;height:19cqw;display:grid;place-items:center;font:600 13cqw/1 Bricolage}
+#words-list .wl:is(:hover,:focus-visible) img{transform:rotate(27deg) scale(1.1)}
+#words-list .wl:active{transform:scale(.97)}
+@media(max-width:860px){#words-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Menu */
+#menu{padding-top:0;background:#fff5e5}
+#menu>.wrap:first-child{padding:0;max-width:none}
+#menu .menu-head{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;gap:5px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#1809029c,#180904df),url(../assets/oven.webp) center/cover;color:#fff3df;padding:clamp(35px,5vw,84px) var(--edge);margin:0}
+.menu-pie{position:absolute;z-index:-1;inset-inline-end:-7%;top:50%;translate:0 -50%;width:48%;filter:drop-shadow(0 16px 25px #000a)}
+.eyeline{font:800 clamp(11px,1.2vw,17px) Bricolage;color:#ffc15d;letter-spacing:.15em;direction:ltr}
+#menu #menu-title{font-size:clamp(36px,8.35vw,126px)!important;line-height:1.23!important;text-shadow:0 5px 18px #180601}
+#menu .menu-head p{font:700 clamp(15px,2vw,26px)/1.4 Bahij,Plex,sans-serif;color:#ffda91;max-width:57%}
+#menu .tabs-bar{background:#fff5e5;box-shadow:0 8px 18px #501b000d}
+#tabs{gap:8px;scrollbar-width:none;scroll-padding:10px}
+#tabs .tab{display:flex;align-items:center;justify-content:center;gap:7px;background:#fffdf6;color:#361a0e;border:1px solid #ead7bd;flex:1 0 auto;font:700 18px/1.25 Bahij,Plex,sans-serif;padding:8px 14px;border-radius:16px}
+#tabs img{width:46px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 2px #39120830)}
+#tabs .tab[aria-selected=true]{background:#b70722;color:white;border-color:#b70722}
+#menu .dish{background:#fffdf7;border-radius:22px;box-shadow:0 10px 24px #51200010;border:1px solid #edddc6;padding:7px}
+#menu .dish-body{padding:13px 8px 0}
+#menu .dish-plate{border-radius:16px}
+#menu .dish-price{font-weight:700;color:#b40823;direction:ltr}
+#menu .dish-add{margin:0;align-self:stretch;justify-content:center;color:white;background:#b90821;border-radius:15px;min-height:44px}
+#menu .dish-add:hover{background:#871022}
+@media(max-width:800px){
+ #tabs .tab{flex-direction:column;gap:2px;min-width:68px;padding:5px 8px;font-size:15px}
+ #tabs img{width:48px;height:31px}
+ #menu .tabs-bar .wrap{padding-inline:10px}
+ #menu-grid{gap:12px}
+ #menu .dish-line{display:grid;gap:4px}
+ #menu .dish-line .leader{display:none}
+ #menu .dish-price{justify-self:start}
+ #menu .dish-desc{font-size:14px;font-weight:500}
+ #menu .dish-body{padding-inline:5px}
+ #menu .dish-line h3{font-size:21px!important}
+}
+@media(min-width:350px) and (max-width:380px){#menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Film */
+#crave .crave-vignette{background:linear-gradient(#080301eb,transparent 39%,transparent 58%,#0f0602ed 83%)}
+#crave .crave-head{top:calc(var(--header) + 3svh);text-align:center;opacity:1}
+#crave .crave-kicker{justify-content:center;font:700 clamp(16px,1.7vw,25px)/1.3 Bahij,Plex,sans-serif;color:#ffbe59;margin:0 0 5px}
+#crave .crave-kicker:after{content:'';height:2px;background:currentColor;width:42px}
+html[lang] #crave #crave-title{font-size:min(7vw,10svh)!important;text-shadow:0 4px 26px #0e0501;line-height:1.14!important}
+#crave .crave-steps{bottom:12svh;inset-inline:var(--edge);display:grid;place-items:center;margin:0;padding:0}
+#crave .cs{display:none;transform:none;gap:15px;font:400 min(4.5vw,6svh)/1.3 var(--display);color:#fff5dc}
+#crave .cs.on{display:flex}
+#crave .cs b{color:#ffbb48;font-size:1.35em}
+#crave .crave-progress{inset-inline:var(--edge);width:auto;bottom:4svh}
+#crave .crave-cta{top:auto;bottom:6svh;background:#ffbf4e;color:#231006;font:700 18px Bahij,Plex,sans-serif;height:46px}
+#crave .crave-steps{bottom:calc(7svh + 50px)}
+@media(max-width:760px) and (orientation:portrait){
+ html[lang] #crave #crave-title{font-size:min(10vw,5.6svh)!important;max-width:9em;margin:auto}
+ #crave .crave-head{top:calc(var(--header) + 2svh)}
+ #crave .crave-steps{bottom:calc(147px + env(safe-area-inset-bottom))}
+ #crave .cs{font-size:min(6.4vw,3.7svh);gap:9px}
+ #crave .crave-progress{bottom:calc(78px + env(safe-area-inset-bottom))}
+ #crave .crave-cta{bottom:calc(91px + env(safe-area-inset-bottom));height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #crave .cs.on span,.arrived li,.dish{animation:fornoEnter .55s cubic-bezier(.2,.8,.2,1) backwards}
+ .arrived li:nth-child(2){animation-delay:.09s}.arrived li:nth-child(3){animation-delay:.18s}.arrived li:nth-child(4){animation-delay:.27s}
+ .arrived .menu-pie{animation:menuSpin 1.4s cubic-bezier(.2,.8,.15,1)}
+ @keyframes menuSpin{from{transform:rotate(-65deg) scale(.8)}}
+ @keyframes fornoEnter{from{opacity:0;transform:translateY(20px)}}
+}

@@ -11,12 +11,12 @@
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
   const TS = {
-    ar: { craveKicker: 'التجربة', craveTitle: 'هكذا تبدو الرغبة.', cs1: 'نقطّعها وهي ساخنة', cs2: 'نفصل القطع على مهل', cs3: 'والجبن يرفض أن ينقطع', orderNow: 'اطلبها الآن',
+    ar: { craveKicker: 'من فرن فورنو', craveTitle: 'جبنة بلا آخر!', cs1: 'نقطّعها وهي حارّة', cs2: 'نرفعها على مهل', cs3: 'والجبنة بعدها تتمدّد!', orderNow: 'اطلبها الآن',
       buildKicker: 'اصنع بيتزتك', buildTitle: 'عجينتك. قواعدك.', buildSub: 'اختر البيتزا والحجم والحافة والإضافات، ونخبزها كما تحب.',
       stBase: 'اختر البيتزا', stSize: 'الحجم', stCrust: 'الحافة', stExtra: 'الإضافات', total: 'المجموع', add: 'أضف إلى السلة', qty: 'الكمية', yours: 'على ذوقك',
       sizes: { s: 'صغيرة', m: 'وسط', l: 'كبيرة' }, crusts: { classic: 'كلاسيكية', thin: 'رقيقة ومقرمشة', stuffed: 'محشوة بالجبن' },
       extras: { cheese: 'جبنة إضافية', pepperoni: 'بيبروني', chicken: 'دجاج مشوي', mushroom: 'فطر', olive: 'زيتون', chili: 'فلفل حار', basil: 'ريحان' }, sep: ' · ' },
-    en: { craveKicker: 'The experience', craveTitle: 'This is what cravings look like.', cs1: 'Sliced while it’s hot', cs2: 'Slices eased apart', cs3: 'And the cheese won’t let go', orderNow: 'Order it now',
+    en: { craveKicker: 'From the oven', craveTitle: 'The cheese pull.', cs1: 'Slice it hot', cs2: 'Lift it slowly', cs3: 'Watch it stretch!', orderNow: 'Order it now',
       buildKicker: 'Build your pizza', buildTitle: 'Your crust. Your rules.', buildSub: 'Pick the pizza, size, crust and extras. We bake it your way.',
       stBase: 'Pick a pizza', stSize: 'Size', stCrust: 'Crust', stExtra: 'Extras', total: 'Total', add: 'Add to cart', qty: 'Quantity', yours: 'your way',
       sizes: { s: 'Small', m: 'Medium', l: 'Large' }, crusts: { classic: 'Classic', thin: 'Thin & crisp', stuffed: 'Cheese-stuffed' },
@@ -97,15 +97,15 @@
     $$('.cs').forEach((el, i) => el.classList.toggle('on', p >= MARKS[i] && (i === 2 || p < MARKS[i + 1])));
     crave.dataset.phase=p<.5?'1':p<.6?'2':'3';
     gsap.set('#crave-bar', { scaleX: p });
-    gsap.set('.crave-head', { opacity: 1 - Math.min(1, Math.max(0, (p - .55) / .12)) * .35 });
-    const cta = $('.crave-cta'), show = p > .94;
+
+    const cta = $('.crave-cta'), show = p > .78;
     if (show !== cta._shown) { cta._shown = show; gsap.to(cta, { autoAlpha: show ? 1 : 0, y: show ? 0 : 12, duration: .3, ease: 'out' }); }
   }
   gsap.set('.crave-cta', { xPercent: -50, autoAlpha: 0 });
   new ResizeObserver(size).observe(canvas);
   if (reduce) {
     want = 140; load(140).then(paint); load(0);
-    $$('.cs').forEach(c => c.classList.add('on')); gsap.set('.crave-cta', { autoAlpha: 1 });
+    $$('.cs')[2].classList.add('on'); gsap.set('.crave-cta', { autoAlpha: 1 });
   } else {
     ScrollTrigger.create({ trigger: crave, start: 'top bottom+=1200', once: true, onEnter: loadAll });
     load(0).then(paint);

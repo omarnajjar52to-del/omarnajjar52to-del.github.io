@@ -22,7 +22,7 @@
     ar: { h1: 'بيتزا فورنو على نار الحطب', finish: 'أكمل طلبك', navFlavors: 'النكهات', navBuild: 'اصنع بيتزتك', details: 'التفاصيل', add: 'أضف', prev: 'السابق', next: 'التالي',
       hz1: 'أربع بيتزا.', hz2: 'ولا لقمة', hz3: 'مملّة.', hzHint: 'مرّر لتكتشفها',
       craveKicker: 'التجربة', craveAr: 'هكذا تبدو الرغبة.', craveP: 'قطعة تنسحب، وجبنة تمتد ولا تريد أن تنقطع. هذه اللحظة التي نخبز من أجلها.', slowmo: 'شاهد بالتصوير البطيء',
-      buildKicker: 'اصنع بيتزتك', buildAr: 'عجينتك. قواعدك.', yourPizza: 'بيتزتك', wordsTitle: 'اختر مزاجك',
+      buildKicker: 'اصنع بيتزتك', buildAr: 'عجينتك. قواعدك.', yourPizza: 'بيتزتك', wordsTitle: 'شنو مزاجك اليوم؟',
       size: 'الحجم', sauce: 'الصلصة', cheese: 'الجبن', tops: 'الإضافات', addMine: 'أضف بيتزتي إلى السلة',
       customName: 'بيتزا على ذوقك', added: 'أُضيفت' },
     en: { h1: 'FORNO wood-fired pizza', finish: 'Complete your order', navFlavors: 'Flavours', navBuild: 'Build yours', details: 'Details', add: 'Add', prev: 'Previous', next: 'Next',
@@ -262,26 +262,16 @@
     const ul = $('#words-list'); ul.replaceChildren();
     FL.forEach((f, i) => {
       const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'wl'; b.dataset.i = i;
-      b.innerHTML = '<span class="wl-in"><span class="wl-en"></span></span><span class="wl-ar"></span>';
-      b.querySelector('.wl-en').textContent = f.mood; b.querySelector('.wl-ar').textContent = lang() === 'ar' ? f.moodAr : MENU[f.key].en[0];
-      b.addEventListener('click', () => { window.FORNO_LENIS ? window.FORNO_LENIS.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => go(i, i > idx ? 1 : -1, true), 500); });
-      b.addEventListener('mouseenter', () => { followImg.src = TOP(f.key); if (!reduce) gsap.fromTo(followImg, { scale: .92 }, { opacity: 1, scale: 1, rotation: rand(-12, 12), duration: .3, ease: 'out' }); });
+      b.innerHTML='<span class="pick-num"></span><strong></strong><span class="pick-sub"></span><img alt=""><span class="pick-price"></span><span class="pick-plus" aria-hidden="true">+</span>';
+      b.querySelector('.pick-num').textContent='0'+(i+1);
+      b.querySelector('strong').textContent=lang()==='ar'?f.moodAr:f.mood;
+      b.querySelector('.pick-sub').textContent=MENU[f.key][lang()][0];
+      b.querySelector('img').src=TOP(f.key);
+      b.querySelector('.pick-price').textContent=money(MENU[f.key].price);
+      b.setAttribute('aria-haspopup','dialog');
+      b.addEventListener('click',()=>APP.openItem(f.key));
       li.append(b); ul.append(li);
     });
-  }
-  const followImg = $('#words-img'), wordsSec = $('#words');
-  if (fine && !reduce) {
-    const qx = gsap.quickTo(followImg, 'x', { duration: .6, ease: 'power3' }), qy = gsap.quickTo(followImg, 'y', { duration: .6, ease: 'power3' });
-    // at rest the pizza waits beside the list (never an empty frame); on hover it follows the pointer
-    const rest = () => { const w = followImg.offsetWidth || 260, rtl = lang() === 'ar'; return [wordsSec.clientWidth * (rtl ? .1 : .72), Math.max(40, wordsSec.clientHeight * .5 - w / 2)]; };
-    const goRest = () => { const [x, y] = rest(); qx(x); qy(y); };
-    const placeRest = () => { const [x, y] = rest(); gsap.set(followImg, { opacity: 1, scale: 1, x, y }); };
-    followImg.complete ? placeRest() : followImg.addEventListener('load', placeRest, { once: true });
-    ScrollTrigger.create({ trigger: wordsSec, start: 'top bottom', onEnter: placeRest, onEnterBack: placeRest });
-    wordsSec.addEventListener('pointermove', e => { if (!e.target.closest('.wl')) return goRest(); const r = wordsSec.getBoundingClientRect(), w = followImg.offsetWidth; qx(e.clientX - r.left - w / 2); qy(e.clientY - r.top - w / 2); });
-    wordsSec.addEventListener('pointerleave', goRest);
-    addEventListener('resize', goRest, { passive: true });
-    document.addEventListener('forno:lang', goRest);
   }
 
   /* ---------------- fly to cart ---------------- */
@@ -332,6 +322,12 @@
   /* ---------------- start ---------------- */
   applyText(); buildNav(); buildLineup(); buildWords();
   lineupScroll(); scrollScenes();
+  if(!reduce) {
+    const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('arrived');reveal.unobserve(e.target)}
+    }),{threshold:.12});
+    document.querySelectorAll('#words-list,.menu-head').forEach(n=>reveal.observe(n));
+  }
   addEventListener('resize', () => { fitWord(); }, { passive: true });
   document.fonts && document.fonts.ready.then(() => { fitWord(); ScrollTrigger.refresh(); });
   window.FORNO_FL = FL; window.FORNO_TX = TX;

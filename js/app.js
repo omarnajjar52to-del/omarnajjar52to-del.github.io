@@ -27,10 +27,23 @@
   function renderTabs() {
     const tabs = $('#tabs'); tabs.replaceChildren();
     for (const [key, label] of Object.entries(T().categories)) {
-      const b = el('button', 'tab', label);
+      const b = el('button', 'tab');
+      const icon=el('img');
+      icon.alt='';
+      icon.src='assets/'+({all:'margherita-top',pizza:'pepperoni-sm',sides:'mozzarella-sticks-sm',salads:'greek-salad-sm',desserts:'tiramisu-sm',drinks:'lemonade-sm'})[key]+'.webp';
+      b.append(icon,el('span',null,label));
       b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(key === category));
       b.setAttribute('aria-controls', 'menu-grid');
-      b.addEventListener('click', () => { category = key; renderTabs(); renderMenu(); });
+      b.addEventListener('click', () => { category = key;
+        tabs.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-selected',String(btn===b)));
+        tabs.scrollBy({left:b.getBoundingClientRect().left+b.offsetWidth/2-tabs.getBoundingClientRect().left-tabs.clientWidth/2,behavior:reduceMotion?'auto':'smooth'});
+        const pinned=tabs.parentElement.parentElement.getBoundingClientRect().top <= $('.site-header').offsetHeight+3;
+        renderMenu();
+        if(window.ScrollTrigger)ScrollTrigger.refresh();
+        if(pinned){
+          const y=window.scrollY+$('#menu-grid').getBoundingClientRect().top-$('.site-header').offsetHeight-tabs.parentElement.parentElement.offsetHeight-12;
+          if(window.FORNO_LENIS)window.FORNO_LENIS.scrollTo(y,{immediate:true});else window.scrollTo(0,y);
+        } });
       tabs.append(b);
     }
   }
