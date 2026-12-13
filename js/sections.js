@@ -53,23 +53,52 @@
   const imgs = new Array(FRAMES), loaded = new Array(FRAMES).fill(false);
   let want = 0, drawn = -1, started = false;
   const MARKS = [0, .5, .6];   // cut, slices eased apart, cheese pull: matched to the footage
-  function load(i) {
-    return new Promise(res => {
-      const im = new Image(); im.decoding = 'async';
-      im.onload = () => { imgs[i] = im; loaded[i] = true; if (Math.abs(i - want) < 2 || drawn < 0) paint(); res(); };
-      im.onerror = res; im.src = src(i);
-    });
+  // Keep nearby frames plus a sparse set of previews for fast seeks.
+  const pending=new Set(), failed=new Set();
+  const steps=$$('.cs'), bar=$('#crave-bar'), cta=$('.crave-cta');
+  let queue=[], direction=1, raf=0, lastPhase=-1;
+  function schedulePaint(){
+    if(!raf) raf=requestAnimationFrame(()=>{raf=0;paint()});
   }
-  async function loadAll() {
-    if (started) return; started = true;
-    await load(0);
-    // coarse pass first (every 8th frame) so scrubbing works at once, then fill the gaps
-    const order = [];
-    for (let step of [8, 4, 2, 1]) for (let i = 0; i < FRAMES; i += step) if (!order.includes(i)) order.push(i);
-    let k = 0;
-    const worker = async () => { while (k < order.length) { const i = order[k++]; if (!loaded[i]) await load(i); } };
-    await Promise.all([worker(), worker(), worker(), worker()]);
+  function pump(){
+    while(queue.length && pending.size<4){
+      const i=queue.shift();
+      if(loaded[i]||pending.has(i)||failed.has(i)) continue;
+      pending.add(i);
+      const im=new Image(); im.decoding='async';
+      im.onload=()=>{
+        pending.delete(i);
+        if(Math.abs(i-want)<=18 || i%16===0 || i===FRAMES-1){
+          imgs[i]=im;loaded[i]=true;
+          if(drawn<0 || Math.abs(i-want)<Math.abs(drawn-want))schedulePaint();
+        }
+        pump();
+      };
+      im.onerror=()=>{pending.delete(i);failed.add(i);pump()};
+      im.src=src(i);
+    }
   }
+  function prime(){
+    if(!started)return;
+    queue=[];
+    const add=i=>{if(i>=0&&i<FRAMES&&!loaded[i])queue.push(i)};
+    add(want);
+    if(!reduce){
+      for(let i=0;i<FRAMES;i++){
+        if(loaded[i]&&Math.abs(i-want)>18&&i%16!==0&&i!==FRAMES-1){
+          imgs[i]=null;loaded[i]=false;
+        }
+      }
+      for(let n=1;n<=14;n++){
+        add(want+n*direction);
+        if(n<=5)add(want-n*direction);
+      }
+      for(let i=0;i<FRAMES;i+=16)add(i);
+      add(FRAMES-1);
+    }
+    pump();
+  }
+  function loadAll(){started=true;prime()}
   function nearest(i) {
     if (loaded[i]) return i;
     for (let d = 1; d < FRAMES; d++) { if (loaded[i - d]) return i - d; if (loaded[i + d]) return i + d; }
@@ -77,7 +106,9 @@
   }
   function size() {
     const r = canvas.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); drawn = -1; paint();
+    const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+    if(w===canvas.width&&h===canvas.height)return;
+    canvas.width=w;canvas.height=h;drawn=-1;schedulePaint();
   }
   function paint() {
     const i = nearest(want); if (i < 0 || i === drawn) return;
@@ -92,23 +123,30 @@
     drawn = i;
   }
   function setProgress(p) {
-    want = Math.min(FRAMES - 1, Math.max(0, Math.round(p * (FRAMES - 1))));
-    paint();
-    $$('.cs').forEach((el, i) => el.classList.toggle('on', p >= MARKS[i] && (i === 2 || p < MARKS[i + 1])));
-    crave.dataset.phase=p<.5?'1':p<.6?'2':'3';
-    gsap.set('#crave-bar', { scaleX: p });
-
-    const cta = $('.crave-cta'), show = p > .78;
+    const next = Math.min(FRAMES - 1, Math.max(0, Math.round(p * (FRAMES - 1))));
+    if(p>0&&!started)loadAll();
+    if(next!==want){
+      direction=next>want?1:-1;want=next;
+      if(failed.has(want))failed.delete(want);
+      prime();schedulePaint();
+    }
+    const phase=p<MARKS[1]?0:p<MARKS[2]?1:2;
+    if(phase!==lastPhase){
+      lastPhase=phase;steps.forEach((node,i)=>node.classList.toggle('on',i===phase));
+      crave.dataset.phase=String(phase+1);
+    }
+    bar.style.transform='scaleX('+p+')';
+    const show=p>.78;
     if (show !== cta._shown) { cta._shown = show; gsap.to(cta, { autoAlpha: show ? 1 : 0, y: show ? 0 : 12, duration: .3, ease: 'out' }); }
   }
   gsap.set('.crave-cta', { xPercent: -50, autoAlpha: 0 });
   new ResizeObserver(size).observe(canvas);
   if (reduce) {
-    want = 140; load(140).then(paint); load(0);
+    want = 140; loadAll();
     $$('.cs')[2].classList.add('on'); gsap.set('.crave-cta', { autoAlpha: 1 });
   } else {
     ScrollTrigger.create({ trigger: crave, start: 'top bottom+=1200', once: true, onEnter: loadAll });
-    load(0).then(paint);
+
   }
   function craveScroll() {
     setProgress(0);

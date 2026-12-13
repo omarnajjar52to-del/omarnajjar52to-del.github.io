@@ -128,3 +128,18 @@ html[lang] #crave #crave-title{font-size:min(7vw,10svh)!important;text-shadow:0 
  .paper{box-shadow:none;border:0}
  .bill-total,.bill-total bdi{color:black;background:white;break-inside:avoid}
 }
+
+/* Ground each cutout without changing its box or hover transform. */
+#menu .dish-plate{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#menu .dish-plate::before{
+ content:"";position:absolute;left:10%;width:80%;height:16%;bottom:3%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at center,rgba(46,16,3,.42),rgba(69,28,8,.20) 38%,transparent 71%)
+}
+#menu .dish[data-key=lemonade] .dish-plate::before{left:27%;width:46%;bottom:0}
+#menu .dish[data-key=tiramisu] .dish-plate::before{bottom:1%}
+@media(prefers-reduced-motion:no-preference){
+ #menu .dish-plate img{animation:plateRise 3.6s ease-in-out infinite alternate;animation-delay:calc(-.47s * var(--i))}
+ #menu .dish-plate::before{animation:plateShade 3.6s ease-in-out infinite alternate;animation-delay:calc(-.47s * var(--i))}
+ @keyframes plateRise{from{translate:0 0}to{translate:0 -4%}}
+ @keyframes plateShade{from{transform:scale(1);opacity:1}to{transform:scale(.83,.80);opacity:.58}}
+}

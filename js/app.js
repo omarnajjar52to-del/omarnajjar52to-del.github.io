@@ -29,7 +29,7 @@
     for (const [key, label] of Object.entries(T().categories)) {
       const b = el('button', 'tab');
       const icon=el('img');
-      icon.alt='';
+      icon.loading="lazy";icon.decoding="async";icon.alt='';
       icon.src='assets/'+({all:'margherita-top',pizza:'pepperoni-sm',sides:'mozzarella-sticks-sm',salads:'greek-salad-sm',desserts:'tiramisu-sm',drinks:'lemonade-sm'})[key]+'.webp';
       b.append(icon,el('span',null,label));
       b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(key === category));
@@ -56,7 +56,7 @@
       const open = el('button', 'dish-open'); open.type = 'button';
       open.setAttribute('aria-label', name);
       open.addEventListener('click', () => openItem(key));
-      const plate = el('div', 'dish-plate'); const im = el('img'); im.src = img(key, true); im.alt = ''; im.loading = 'lazy'; plate.append(im);
+      const plate = el('div', 'dish-plate'); const im = el('img'); im.loading='lazy'; im.decoding='async'; im.src=img(key,true); im.alt=''; plate.append(im);
       const body = el('div', 'dish-body');
       const line = el('div', 'dish-line');
       line.append(el('h3', null, name), el('span', 'leader'), el('span', 'dish-price', money(p.price)));
