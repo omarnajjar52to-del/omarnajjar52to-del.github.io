@@ -143,3 +143,12 @@ html[lang] #crave #crave-title{font-size:min(7vw,10svh)!important;text-shadow:0 
  @keyframes plateRise{from{translate:0 0}to{translate:0 -4%}}
  @keyframes plateShade{from{transform:scale(1);opacity:1}to{transform:scale(.83,.80);opacity:.58}}
 }
+#menu .dish:has(.dish-plate img[src*="margherita-"]),#menu .dish:has(.dish-plate img[src*="pepperoni-"]),#menu .dish:has(.dish-plate img[src*="four-cheese-"]),#menu .dish:has(.dish-plate img[src*="chicken-pesto-"]){--round-pie:1/1}
+#menu .dish-plate{aspect-ratio:var(--round-pie,4/3)}
+#menu .dish[data-group=pizza]{--round-pie:1/1}
+#menu .dish[data-group=drinks] .dish-plate::before{left:28%;width:44%;bottom:1%}
+#pizza-order .bx-bases{display:flex;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:4px 0 10px;scrollbar-width:thin;scrollbar-color:#f4b45c #ffffff16}
+#pizza-order .base{flex:0 0 27%;min-width:116px;scroll-snap-align:start}
+#pizza-order .base img{width:76%;aspect-ratio:1;object-fit:contain}
+#pizza-order .bx-form,#pizza-order .bx-form fieldset{min-width:0;max-width:100%}
+@media(max-width:760px){#pizza-order .base{flex-basis:42%}}

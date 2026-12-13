@@ -6,7 +6,7 @@
   const lang = () => document.documentElement.lang === 'en' ? 'en' : 'ar';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const money = n => APP ? APP.money(n) : n;
-  const TOP = key => `assets/${MENU[key].image}-top.webp`;
+  const TOP = key => MENU[key].image.startsWith('new/') ? 'assets/'+MENU[key].image+'.webp' : `assets/${MENU[key].image}-top.webp`;
   const rand = (a, b) => a + Math.random() * (b - a);
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -193,16 +193,19 @@
     const fs = document.createElement('fieldset'), lg = document.createElement('legend');
     lg.innerHTML = '<b>01</b><span></span>'; lg.querySelector('span').textContent = t('stBase');
     const bases = document.createElement('div'); bases.className = 'bx-bases';
-    FL.forEach(f => {
+    const choices=Object.keys(MENU).filter(k=>MENU[k].category==='pizza'&&!MENU[k].hidden);
+    [st.base,...choices.filter(k=>k!==st.base)].forEach(key => {
+      const f={key};
       const l = document.createElement('label'); l.className = 'base';
       const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'bx-base'; inp.value = f.key; inp.checked = st.base === f.key;
-      const im = document.createElement('img'); im.src = `assets/${MENU[f.key].image}-sm.webp`; im.alt = '';
+      const im = document.createElement('img'); im.loading='lazy'; im.decoding='async'; im.src=TOP(key); im.alt = '';
       const n = document.createElement('strong'); n.textContent = MENU[f.key][lang()][0];
       const p = document.createElement('small'); p.textContent = money(MENU[f.key].price);
       l.append(inp, im, n, p); bases.append(l);
       inp.addEventListener('change', () => { swapBase(f.key); });
     });
-    fs.append(lg, bases); form.append(fs);
+    fs.append(lg,bases);form.append(fs);
+    bases.scrollLeft=0;
     // 02 size, 03 crust
     form.append(seg('size', SIZES, t('stSize'), { n: '02', label: it => t('sizes')[it.id], sub: it => `${it.cm} cm`, on: it => setSize(it) }));
     form.append(seg('crust', CRUSTS, t('stCrust'), { n: '03', label: it => t('crusts')[it.id], sub: it => it.p ? '+' + money(it.p) : '', on: it => setCrust(it) }));

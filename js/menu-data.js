@@ -37,6 +37,550 @@ window.FORNO_MENU = {
     ar: ['ليموناضة طازجة', 'ليمون ونعناع وثلج', 'عصير الليمون|نعناع|ثلج|سكر'] }
 };
 
+const extendedMenu = {
+  "extra0": {
+    "category": "pizza",
+    "image": "new/0",
+    "price": 17000,
+    "ar": [
+      "دجاج باربكيو",
+      "دجاج، بصل أحمر، صوص باربكيو",
+      "دجاج|بصل أحمر|صوص باربكيو|موزاريلا"
+    ],
+    "en": [
+      "BBQ Chicken",
+      "Chicken, Red onion, BBQ sauce",
+      "Chicken|Red onion|BBQ sauce|Mozzarella"
+    ]
+  },
+  "extra1": {
+    "category": "pizza",
+    "image": "new/1",
+    "price": 14000,
+    "ar": [
+      "بيتزا الخضار",
+      "فلفل ملون، زيتون، فطر",
+      "فلفل ملون|زيتون|فطر|موزاريلا"
+    ],
+    "en": [
+      "Garden Veggie",
+      "Bell peppers, Olives, Mushrooms",
+      "Bell peppers|Olives|Mushrooms|Mozzarella"
+    ]
+  },
+  "extra2": {
+    "category": "pizza",
+    "image": "new/2",
+    "price": 20000,
+    "ar": [
+      "عشاق اللحوم",
+      "بيبروني بقري، لحم مفروم، نقانق",
+      "بيبروني بقري|لحم مفروم|نقانق|موزاريلا"
+    ],
+    "en": [
+      "Meat Lovers",
+      "Beef pepperoni, Ground beef, Sausage",
+      "Beef pepperoni|Ground beef|Sausage|Mozzarella"
+    ]
+  },
+  "extra3": {
+    "category": "pizza",
+    "image": "new/3",
+    "price": 18000,
+    "ar": [
+      "دجاج ألفريدو",
+      "دجاج، فطر، صلصة ألفريدو",
+      "دجاج|فطر|صلصة ألفريدو|موزاريلا"
+    ],
+    "en": [
+      "Chicken Alfredo",
+      "Chicken, Mushrooms, Alfredo sauce",
+      "Chicken|Mushrooms|Alfredo sauce|Mozzarella"
+    ]
+  },
+  "extra4": {
+    "category": "pizza",
+    "image": "new/4",
+    "price": 18000,
+    "ar": [
+      "لحم بالهالبينو",
+      "لحم مفروم، هالبينو، فلفل حار",
+      "لحم مفروم|هالبينو|فلفل حار|موزاريلا"
+    ],
+    "en": [
+      "Jalapeño Beef",
+      "Ground beef, Jalapeños, Chili",
+      "Ground beef|Jalapeños|Chili|Mozzarella"
+    ]
+  },
+  "extra5": {
+    "category": "pizza",
+    "image": "new/5",
+    "price": 16000,
+    "ar": [
+      "هاواي",
+      "حبش مدخن، أناناس",
+      "حبش مدخن|أناناس|موزاريلا"
+    ],
+    "en": [
+      "Hawaiian",
+      "Smoked turkey, Pineapple",
+      "Smoked turkey|Pineapple|Mozzarella"
+    ]
+  },
+  "extra6": {
+    "category": "pizza",
+    "image": "new/6",
+    "price": 19000,
+    "ar": [
+      "فطر وترافل",
+      "فطر، صلصة الترافل، بقدونس",
+      "فطر|صلصة الترافل|بقدونس|موزاريلا"
+    ],
+    "en": [
+      "Mushroom Truffle",
+      "Mushrooms, Truffle sauce, Parsley",
+      "Mushrooms|Truffle sauce|Parsley|Mozzarella"
+    ]
+  },
+  "extra7": {
+    "category": "pizza",
+    "image": "new/7",
+    "price": 17500,
+    "ar": [
+      "دجاج بافلو",
+      "دجاج، بافلو حار، رانش",
+      "دجاج|بافلو حار|رانش|موزاريلا"
+    ],
+    "en": [
+      "Buffalo Chicken",
+      "Chicken, Buffalo sauce, Ranch",
+      "Chicken|Buffalo sauce|Ranch|Mozzarella"
+    ]
+  },
+  "extra8": {
+    "category": "pizza",
+    "image": "new/8",
+    "price": 16000,
+    "ar": [
+      "تونة وذرة",
+      "تونة، ذرة حلوة، بصل أحمر",
+      "تونة|ذرة حلوة|بصل أحمر|موزاريلا"
+    ],
+    "en": [
+      "Tuna & Corn",
+      "Tuna, Sweet corn, Red onion",
+      "Tuna|Sweet corn|Red onion|Mozzarella"
+    ]
+  },
+  "extra9": {
+    "category": "pizza",
+    "image": "new/9",
+    "price": 17000,
+    "ar": [
+      "شاورما دجاج",
+      "شاورما دجاج، مخلل، ثومية",
+      "شاورما دجاج|مخلل|ثومية|موزاريلا"
+    ],
+    "en": [
+      "Chicken Shawarma",
+      "Chicken shawarma, Pickles, Garlic sauce",
+      "Chicken shawarma|Pickles|Garlic sauce|Mozzarella"
+    ]
+  },
+  "extra10": {
+    "category": "pizza",
+    "image": "new/10",
+    "price": 18000,
+    "ar": [
+      "مكسيكانا",
+      "لحم مفروم، ذرة، هالبينو، فلفل",
+      "لحم مفروم|ذرة|هالبينو|فلفل|موزاريلا"
+    ],
+    "en": [
+      "Mexicana",
+      "Ground beef, Corn, Jalapeños, Peppers",
+      "Ground beef|Corn|Jalapeños|Peppers|Mozzarella"
+    ]
+  },
+  "extra11": {
+    "category": "pizza",
+    "image": "new/11",
+    "price": 15000,
+    "ar": [
+      "سبانخ وفيتا",
+      "سبانخ، فيتا، زيتون أسود",
+      "سبانخ|فيتا|زيتون أسود|موزاريلا"
+    ],
+    "en": [
+      "Spinach & Feta",
+      "Spinach, Feta, Black olives",
+      "Spinach|Feta|Black olives|Mozzarella"
+    ]
+  },
+  "extra12": {
+    "category": "pizza",
+    "image": "new/12",
+    "price": 22000,
+    "ar": [
+      "روبيان بالثوم",
+      "روبيان، ثوم، بقدونس",
+      "روبيان|ثوم|بقدونس|موزاريلا"
+    ],
+    "en": [
+      "Garlic Shrimp",
+      "Shrimp, Garlic, Parsley",
+      "Shrimp|Garlic|Parsley|Mozzarella"
+    ]
+  },
+  "extra13": {
+    "category": "pizza",
+    "image": "new/13",
+    "price": 19000,
+    "ar": [
+      "تشيز برغر",
+      "لحم بقري، شيدر، مخلل، صوص برغر",
+      "لحم بقري|شيدر|مخلل|صوص برغر|موزاريلا"
+    ],
+    "en": [
+      "Cheeseburger",
+      "Beef, Cheddar, Pickles, Burger sauce",
+      "Beef|Cheddar|Pickles|Burger sauce|Mozzarella"
+    ]
+  },
+  "extra14": {
+    "category": "pizza",
+    "image": "new/14",
+    "price": 17000,
+    "ar": [
+      "دجاج رانش",
+      "دجاج، ذرة حلوة، رانش",
+      "دجاج|ذرة حلوة|رانش|موزاريلا"
+    ],
+    "en": [
+      "Chicken Ranch",
+      "Chicken, Sweet corn, Ranch",
+      "Chicken|Sweet corn|Ranch|Mozzarella"
+    ]
+  },
+  "extra15": {
+    "category": "pizza",
+    "image": "new/15",
+    "price": 16500,
+    "ar": [
+      "سجق حار",
+      "سجق حار، فلفل أخضر",
+      "سجق حار|فلفل أخضر|موزاريلا"
+    ],
+    "en": [
+      "Spicy Sujuk",
+      "Spicy sujuk, Green peppers",
+      "Spicy sujuk|Green peppers|Mozzarella"
+    ]
+  },
+  "extra16": {
+    "category": "pizza",
+    "image": "new/16",
+    "price": 20000,
+    "ar": [
+      "بوراتا وريحان",
+      "بوراتا، طماطم، ريحان",
+      "بوراتا|طماطم|ريحان|موزاريلا"
+    ],
+    "en": [
+      "Burrata & Basil",
+      "Burrata, Tomatoes, Basil",
+      "Burrata|Tomatoes|Basil|Mozzarella"
+    ]
+  },
+  "extra17": {
+    "category": "pizza",
+    "image": "new/17",
+    "price": 16500,
+    "ar": [
+      "حبش مدخن",
+      "حبش مدخن، فطر، زيتون أسود",
+      "حبش مدخن|فطر|زيتون أسود|موزاريلا"
+    ],
+    "en": [
+      "Smoked Turkey",
+      "Smoked turkey, Mushrooms, Black olives",
+      "Smoked turkey|Mushrooms|Black olives|Mozzarella"
+    ]
+  },
+  "extra18": {
+    "category": "sides",
+    "image": "new/18",
+    "price": 4000,
+    "ar": [
+      "بطاطا مقلية",
+      "بطاطا مقرمشة، ملح",
+      "بطاطا مقرمشة|ملح"
+    ],
+    "en": [
+      "French Fries",
+      "Crispy potatoes, Salt",
+      "Crispy potatoes|Salt"
+    ]
+  },
+  "extra19": {
+    "category": "sides",
+    "image": "new/19",
+    "price": 5000,
+    "ar": [
+      "بطاطا ودجز",
+      "بطاطا بالقشر، بابريكا، أعشاب",
+      "بطاطا بالقشر|بابريكا|أعشاب"
+    ],
+    "en": [
+      "Potato Wedges",
+      "Skin-on potatoes, Paprika, Herbs",
+      "Skin-on potatoes|Paprika|Herbs"
+    ]
+  },
+  "extra20": {
+    "category": "sides",
+    "image": "new/20",
+    "price": 5500,
+    "ar": [
+      "حلقات البصل",
+      "بصل، تغليفة مقرمشة",
+      "بصل|تغليفة مقرمشة"
+    ],
+    "en": [
+      "Onion Rings",
+      "Onion, Crunchy coating",
+      "Onion|Crunchy coating"
+    ]
+  },
+  "extra21": {
+    "category": "sides",
+    "image": "new/21",
+    "price": 10000,
+    "ar": [
+      "أجنحة بافلو",
+      "أجنحة دجاج، صلصة بافلو حارة",
+      "أجنحة دجاج|صلصة بافلو حارة"
+    ],
+    "en": [
+      "Buffalo Wings",
+      "Chicken wings, Spicy buffalo sauce",
+      "Chicken wings|Spicy buffalo sauce"
+    ]
+  },
+  "extra22": {
+    "category": "sides",
+    "image": "new/22",
+    "price": 9500,
+    "ar": [
+      "ستربس دجاج",
+      "شرائح دجاج، تغليفة متبلة",
+      "شرائح دجاج|تغليفة متبلة"
+    ],
+    "en": [
+      "Chicken Tenders",
+      "Chicken strips, Seasoned breading",
+      "Chicken strips|Seasoned breading"
+    ]
+  },
+  "extra23": {
+    "category": "sides",
+    "image": "new/23",
+    "price": 7500,
+    "ar": [
+      "بطاطا شيدر",
+      "بطاطا مقلية، شيدر، هالبينو",
+      "بطاطا مقلية|شيدر|هالبينو"
+    ],
+    "en": [
+      "Cheddar Fries",
+      "Fries, Cheddar sauce, Jalapeños",
+      "Fries|Cheddar sauce|Jalapeños"
+    ]
+  },
+  "extra24": {
+    "category": "salads",
+    "image": "new/24",
+    "price": 6500,
+    "ar": [
+      "فتوش",
+      "خس، خيار، طماطم، خبز محمّص، سماق",
+      "خس|خيار|طماطم|خبز محمّص|سماق"
+    ],
+    "en": [
+      "Fattoush",
+      "Lettuce, Cucumber, Tomatoes, Crisp pita, Sumac",
+      "Lettuce|Cucumber|Tomatoes|Crisp pita|Sumac"
+    ]
+  },
+  "extra25": {
+    "category": "salads",
+    "image": "new/25",
+    "price": 8500,
+    "ar": [
+      "جرجير وبارميزان",
+      "جرجير، طماطم كرزية، بارميزان",
+      "جرجير|طماطم كرزية|بارميزان"
+    ],
+    "en": [
+      "Rocket & Parmesan",
+      "Rocket, Cherry tomatoes, Parmesan",
+      "Rocket|Cherry tomatoes|Parmesan"
+    ]
+  },
+  "extra26": {
+    "category": "salads",
+    "image": "new/26",
+    "price": 7000,
+    "ar": [
+      "سلطة المعكرونة",
+      "معكرونة، ذرة، جزر، بازلاء، مايونيز",
+      "معكرونة|ذرة|جزر|بازلاء|مايونيز"
+    ],
+    "en": [
+      "Pasta Salad",
+      "Pasta, Corn, Carrots, Peas, Mayonnaise",
+      "Pasta|Corn|Carrots|Peas|Mayonnaise"
+    ]
+  },
+  "extra27": {
+    "category": "desserts",
+    "image": "new/27",
+    "price": 8000,
+    "ar": [
+      "تشيز كيك الفراولة",
+      "جبنة كريمية، بسكويت، فراولة",
+      "جبنة كريمية|بسكويت|فراولة"
+    ],
+    "en": [
+      "Strawberry Cheesecake",
+      "Cream cheese, Biscuit base, Strawberries",
+      "Cream cheese|Biscuit base|Strawberries"
+    ]
+  },
+  "extra28": {
+    "category": "desserts",
+    "image": "new/28",
+    "price": 8500,
+    "ar": [
+      "لافا كيك",
+      "كيك شوكولاتة، قلب شوكولاتة ذائب",
+      "كيك شوكولاتة|قلب شوكولاتة ذائب"
+    ],
+    "en": [
+      "Lava Cake",
+      "Chocolate cake, Molten chocolate centre",
+      "Chocolate cake|Molten chocolate centre"
+    ]
+  },
+  "extra29": {
+    "category": "desserts",
+    "image": "new/29",
+    "price": 4500,
+    "ar": [
+      "كوكيز الشوكولاتة",
+      "قطعتان من الكوكيز، رقائق شوكولاتة",
+      "قطعتان من الكوكيز|رقائق شوكولاتة"
+    ],
+    "en": [
+      "Chocolate Chip Cookies",
+      "Two cookies, Chocolate chips",
+      "Two cookies|Chocolate chips"
+    ]
+  },
+  "extra30": {
+    "category": "desserts",
+    "image": "new/30",
+    "price": 7500,
+    "ar": [
+      "وافل بلجيكي",
+      "وافل ذهبي، صوص شوكولاتة",
+      "وافل ذهبي|صوص شوكولاتة"
+    ],
+    "en": [
+      "Belgian Waffle",
+      "Golden waffle, Chocolate sauce",
+      "Golden waffle|Chocolate sauce"
+    ]
+  },
+  "extra31": {
+    "category": "drinks",
+    "image": "new/31",
+    "price": 5000,
+    "ar": [
+      "عصير برتقال",
+      "برتقال طازج، ثلج",
+      "برتقال طازج|ثلج"
+    ],
+    "en": [
+      "Orange Juice",
+      "Fresh oranges, Ice",
+      "Fresh oranges|Ice"
+    ]
+  },
+  "extra32": {
+    "category": "drinks",
+    "image": "new/32",
+    "price": 6500,
+    "ar": [
+      "موهيتو فراولة",
+      "فراولة، نعناع، ليمون، صودا",
+      "فراولة|نعناع|ليمون|صودا"
+    ],
+    "en": [
+      "Strawberry Mojito",
+      "Strawberries, Mint, Lime, Soda",
+      "Strawberries|Mint|Lime|Soda"
+    ]
+  },
+  "extra33": {
+    "category": "drinks",
+    "image": "new/33",
+    "price": 6500,
+    "ar": [
+      "سموذي مانجو",
+      "مانجو، ثلج مجروش",
+      "مانجو|ثلج مجروش"
+    ],
+    "en": [
+      "Mango Smoothie",
+      "Mango, Crushed ice",
+      "Mango|Crushed ice"
+    ]
+  },
+  "extra34": {
+    "category": "drinks",
+    "image": "new/34",
+    "price": 5500,
+    "ar": [
+      "آيس لاتيه",
+      "إسبريسو، حليب، ثلج",
+      "إسبريسو|حليب|ثلج"
+    ],
+    "en": [
+      "Iced Latte",
+      "Espresso, Milk, Ice",
+      "Espresso|Milk|Ice"
+    ]
+  },
+  "extra35": {
+    "category": "drinks",
+    "image": "new/35",
+    "price": 7500,
+    "ar": [
+      "ميلك شيك شوكولاتة",
+      "آيس كريم شوكولاتة، حليب، كريمة",
+      "آيس كريم شوكولاتة|حليب|كريمة"
+    ],
+    "en": [
+      "Chocolate Shake",
+      "Chocolate ice cream, Milk, Whipped cream",
+      "Chocolate ice cream|Milk|Whipped cream"
+    ]
+  }
+};
+window.FORNO_MENU=Object.fromEntries(['pizza','sides','salads','desserts','drinks'].flatMap(c=>Object.entries({...window.FORNO_MENU,...extendedMenu}).filter(([,v])=>v.category===c)));
+
 window.FORNO_TEXT = {
   ar: {
     skip: 'انتقل إلى القائمة', navHome: 'الرئيسية', navMenu: 'القائمة', navProcess: 'طريقتنا', navStory: 'قصتنا',

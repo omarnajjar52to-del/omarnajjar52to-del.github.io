@@ -17,7 +17,7 @@
 
   const T = () => TEXT[lang];
   const info = key => MENU[key][lang];
-  const img = (key, small) => `assets/${MENU[key].image}${small ? '-sm' : ''}.webp`;
+  const img = (key, small) => `assets/${MENU[key].image}${small && !MENU[key].image.startsWith('new/') ? '-sm' : ''}.webp`;
   const money = n => new Intl.NumberFormat('en-US').format(n) + ' IQD';
   const saveCart = () => store.set('forno-cart', cart);
   const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
@@ -52,7 +52,7 @@
     for (const [key, p] of Object.entries(MENU)) {
       if (p.hidden || (category !== 'all' && p.category !== category)) continue;
       const [name, desc] = info(key);
-      const card = el('article', 'dish'); card.style.setProperty('--i', grid.children.length); card.dataset.key = key;
+      const card = el('article', 'dish'); card.style.setProperty('--i', grid.children.length); card.dataset.key = key; card.dataset.group=p.category;
       const open = el('button', 'dish-open'); open.type = 'button';
       open.setAttribute('aria-label', name);
       open.addEventListener('click', () => openItem(key));
