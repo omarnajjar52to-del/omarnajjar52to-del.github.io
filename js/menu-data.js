@@ -60,8 +60,8 @@ window.FORNO_TEXT = {
     addTo: name => `أضف ${name} إلى السلة`, added: name => `أُضيفت ${name} إلى السلة`, viewCart: 'عرض السلة',
     cartTitle: 'طلبك', total: 'المجموع', empty: 'السلة فارغة. اختر شيئًا من القائمة وسيظهر هنا.', browseMenu: 'تصفح القائمة',
     checkout: 'تفاصيل الطلب', name: 'الاسم', phone: 'رقم الهاتف', method: 'طريقة الاستلام', pickup: 'استلام من المطعم', delivery: 'توصيل',
-    address: 'عنوان التوصيل', notes: 'ملاحظات (اختياري)', prepare: 'احفظ الطلب وانسخه',
-    disclaimer: 'يُحفظ الطلب على هذا الجهاز فقط ولا يُرسل تلقائيًا إلى المطعم. بعد الحفظ تُنسخ تفاصيله لترسلها بنفسك.',
+    address: 'عنوان التوصيل', notes: 'ملاحظات (اختياري)', prepare: 'إكمال الطلب وعرض الفاتورة',
+    disclaimer: 'يُحفظ الطلب على هذا الجهاز فقط ولا يُرسل تلقائيًا إلى المطعم.',
     copied: 'حُفظ الطلب ونُسخت تفاصيله. ألصقها في رسالة إلى المطعم.', saved: 'حُفظ الطلب. انسخ التفاصيل أدناه وأرسلها إلى المطعم.',
     history: 'طلبات سابقة على هذا الجهاز', noHistory: 'لا توجد طلبات سابقة بعد.', remove: 'حذف', minus: 'إنقاص', plus: 'زيادة',
     currency: 'IQD', locale: 'ar-IQ', title: 'فورنو | بيتزا مخبوزة بالنار', switchTo: 'Switch to English', langLabel: 'EN'
@@ -88,8 +88,8 @@ window.FORNO_TEXT = {
     addTo: name => `Add ${name} to cart`, added: name => `${name} added to cart`, viewCart: 'View cart',
     cartTitle: 'Your order', total: 'Total', empty: 'Your cart is empty. Pick something from the menu and it will show up here.', browseMenu: 'Browse the menu',
     checkout: 'Order details', name: 'Name', phone: 'Phone', method: 'Service', pickup: 'Pickup', delivery: 'Delivery',
-    address: 'Delivery address', notes: 'Notes (optional)', prepare: 'Save and copy order',
-    disclaimer: 'Orders are saved on this device only and are not sent to the restaurant automatically. After saving, the details are copied so you can send them yourself.',
+    address: 'Delivery address', notes: 'Notes (optional)', prepare: 'Finish and view receipt',
+    disclaimer: 'Orders are saved on this device only and are not sent to the restaurant automatically.',
     copied: 'Order saved and copied. Paste it into a message to the restaurant.', saved: 'Order saved. Copy the details below and send them to the restaurant.',
     history: 'Previous orders on this device', noHistory: 'No previous orders yet.', remove: 'Remove', minus: 'Decrease', plus: 'Increase',
     currency: 'IQD', locale: 'en-IQ', title: 'FORNO | Pizza made with fire', switchTo: 'التبديل إلى العربية', langLabel: 'عربي'

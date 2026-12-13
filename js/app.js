@@ -127,7 +127,9 @@
       const row = el('div', 'cart-line');
       const im = el('img'); im.src = img(key, true); im.alt = '';
       const main = el('div', 'cart-main');
-      main.append(el('strong', null, labelFor(key)), el('span', null, money(MENU[key].price * q)));
+      main.append(el('strong', null, info(key)[0]));
+      if(MENU[key].category==='custom')main.append(el('small',null,info(key)[1]));
+      main.append(el('bdi','line-price',money(MENU[key].price*q)));
       const ctr = el('div', 'stepper');
       const minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', `${T().minus}: ${info(key)[0]}`); minus.onclick = () => changeQty(key, -1);
       const plus = el('button', null, '+'); plus.type = 'button'; plus.setAttribute('aria-label', `${T().plus}: ${info(key)[0]}`); plus.onclick = () => changeQty(key, 1);
@@ -146,18 +148,75 @@
     $('.cart-total').hidden = empty; $('#checkout').hidden = empty;
     renderHistory();
   }
+  const billView = $('#order-result');
+  function exitBill(){
+    drawer.classList.remove('billing');
+    billView.hidden=true;
+    $('#cart-title').textContent=T().cartTitle;
+    $('.drawer-body').scrollTop=0;
+  }
+  function showBill(o){
+    const ar=lang==='ar', t=T();
+    const title=ar?'فاتورة الطلب':'Order summary';
+    const when=new Date(o.date).toLocaleString(t.locale,{dateStyle:'medium',timeStyle:'short'});
+    const rows=o.rows;
+    const meta=[
+      [t.name,o.name],[t.phone,o.phone],[t.method,o.method==='delivery'?t.delivery:t.pickup],
+      [t.address,o.method==='delivery'?o.address:''],[ar?'ملاحظات':'Notes',o.notes]
+    ].filter(pair=>pair[1]);
+    const paper=el('article','paper');
+    const brand=el('header','paper-brand');
+    brand.append(el('strong',null,'FORNO'),el('bdi',null,'#'+o.number),el('time',null,when));
+    paper.append(brand);
+    for(const [k,v] of meta){
+      const pair=el('div','bill-pair');
+      pair.append(el('span',null,k),el('bdi',null,v));paper.append(pair);
+    }
+    const count=rows.reduce((n,r)=>n+r.qty,0);
+    paper.append(el('h3',null,(ar?'تفاصيل الطلب':'Order details')+'  ('+count+')'));
+    for(const r of rows){
+      const line=el('div','bill-row'), details=el('div');
+      details.append(el('strong',null,r[lang][0]));
+      if(r[lang][1])details.append(el('small',null,r[lang][1]));
+      details.append(el('bdi','bill-math',r.qty+' × '+money(r.unit)));
+      line.append(details,el('bdi','bill-sum',money(r.qty*r.unit)));
+      paper.append(line);
+    }
+    const total=el('div','bill-total');
+    total.append(el('span',null,t.total),el('bdi',null,money(o.total)));paper.append(total);
+    const note=ar?'هذه نسخة من طلبك. لم يُرسل الطلب إلى المطعم ولم يتم الدفع.':'Order summary only. No order has been sent or payment taken.';
+    paper.append(el('p','bill-note',note));
+    const text=['FORNO #'+o.number,when,...meta.map(([k,v])=>k+': '+v),
+      ...rows.map(r=>r[lang].filter(Boolean).join(' — ')+'\n'+r.qty+' × '+money(r.unit)+' = '+money(r.qty*r.unit)),
+      t.total+': '+money(o.total)].join('\n');
+    const tools=el('div','bill-tools');
+    const action=(label,fn)=>{const b=el('button',null,label);b.type='button';b.onclick=fn;tools.append(b);return b};
+    const copy=action(ar?'نسخ الفاتورة':'Copy receipt',async()=>{
+      try{await navigator.clipboard.writeText(text);copy.textContent=ar?'تم النسخ':'Copied'}
+      catch{let a=billView.querySelector('textarea');if(!a){a=el('textarea');a.readOnly=true;a.rows=7;a.value=text;billView.append(a)} a.focus();a.select()}
+    });
+    action(ar?'طباعة / PDF':'Print / PDF',()=>window.print());
+    action(ar?'العودة إلى السلة':'Back to cart',exitBill);
+    billView.replaceChildren(paper,tools);billView.hidden=false;drawer.classList.add('billing');
+    $('#cart-title').textContent=title;billView.tabIndex=-1;billView.focus({preventScroll:true});
+    $('.drawer-body').scrollTop=0;
+  }
   function renderHistory() {
     const list = $('#history-list'); list.replaceChildren();
     if (!history.length) return list.append(el('p', 'fine', T().noHistory));
-    for (const o of history.slice(0, 8)) {
+    for (const o of history.slice(0, 20)) {
       const d = el('div', 'history-item');
       d.append(el('strong', null, new Date(o.date).toLocaleString(T().locale, { dateStyle: 'medium', timeStyle: 'short' })),
         el('span', null, o.items.map(([k, q]) => `${q} × ${MENU[k]?labelFor(k):k}`).join(lang === 'ar' ? '، ' : ', ')),
         el('b', null, money(o.total)));
+      if(o.rows){
+        const view=el('button','bill-link',lang==='ar'?'عرض الفاتورة':'View receipt');
+        view.type='button';view.onclick=()=>showBill(o);d.append(view);
+      }
       list.append(d);
     }
   }
-  function openCart() { renderCart(); $('#order-result').hidden = true; if (itemDialog.open) itemDialog.close(); drawer.showModal(); }
+  function openCart() { renderCart(); exitBill(); if (itemDialog.open) itemDialog.close(); drawer.showModal(); }
   ['#header-cart', '#mobile-cart'].forEach(s => $(s)?.addEventListener('click', openCart));
   for (const d of [itemDialog, drawer]) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 
@@ -173,22 +232,16 @@
     const method = $('input[name="service"]:checked').value;
     const order = { date: new Date().toISOString(), items, total, name: $('#f-name').value.trim(), phone: $('#f-phone').value.trim(),
       method, address: $('#f-address').value.trim(), notes: $('#f-notes').value.trim() };
-    const t = T();
-    const text = [
-      `FORNO · ${new Date(order.date).toLocaleString(t.locale)}`,
-      ...items.map(([k, q]) => `${q} × ${labelFor(k)} — ${money(MENU[k].price * q)}`),
-      `${t.total}: ${money(total)}`, `${t.name}: ${order.name}`, `${t.phone}: ${order.phone}`,
-      `${t.method}: ${method === 'delivery' ? t.delivery : t.pickup}`,
-      order.address && `${t.address}: ${order.address}`, order.notes && `${t.notes}: ${order.notes}`
-    ].filter(Boolean).join('\n');
-    history.unshift(order); history = history.slice(0, 20); store.set('forno-orders', history);
-    cart = {}; saveCart();
-    let copied = false; try { await navigator.clipboard.writeText(text); copied = true; } catch {}
-    e.target.reset(); $('#address-wrap').hidden = true; $('#f-address').required = false;
-    renderCounts(); renderCart(); updateBadges();
-    const res = $('#order-result'); res.hidden = false;
-    const ta = el('textarea'); ta.readOnly = true; ta.value = text; ta.rows = 6; ta.dir = 'auto';
-    res.replaceChildren(el('p', null, copied ? t.copied : t.saved), ta);
+    if(method!=='delivery')order.address='';
+    order.number=Date.now().toString(36).toUpperCase();
+    order.rows=items.map(([key,qty])=>{
+      const p=MENU[key],desc=l=>[p[l][0],p.category==='custom'?p[l][1]:''];
+      return {qty,unit:p.price,ar:desc('ar'),en:desc('en')};
+    });
+    history.unshift(order); history=history.slice(0,20); store.set('forno-orders',history);
+    cart={}; saveCart();
+    e.target.reset(); $('#address-wrap').hidden=true; $('#f-address').required=false;
+    renderCounts();renderCart();updateBadges();showBill(order);
   });
 
   /* ---------- Language ---------- */
