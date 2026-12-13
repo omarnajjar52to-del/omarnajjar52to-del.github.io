@@ -52,7 +52,7 @@
   const src = i => DIR + String(i + 1).padStart(3, '0') + '.webp';
   const imgs = new Array(FRAMES), loaded = new Array(FRAMES).fill(false);
   let want = 0, drawn = -1, started = false;
-  const MARKS = [.03, .5, .6];   // cut, slices eased apart, cheese pull: matched to the footage
+  const MARKS = [0, .5, .6];   // cut, slices eased apart, cheese pull: matched to the footage
   function load(i) {
     return new Promise(res => {
       const im = new Image(); im.decoding = 'async';
@@ -95,8 +95,9 @@
     want = Math.min(FRAMES - 1, Math.max(0, Math.round(p * (FRAMES - 1))));
     paint();
     $$('.cs').forEach((el, i) => el.classList.toggle('on', p >= MARKS[i] && (i === 2 || p < MARKS[i + 1])));
+    crave.dataset.phase=p<.5?'1':p<.6?'2':'3';
     gsap.set('#crave-bar', { scaleX: p });
-    gsap.set('.crave-head', { opacity: 1 - Math.min(1, Math.max(0, (p - .55) / .12)) * .85 });
+    gsap.set('.crave-head', { opacity: 1 - Math.min(1, Math.max(0, (p - .55) / .12)) * .35 });
     const cta = $('.crave-cta'), show = p > .94;
     if (show !== cta._shown) { cta._shown = show; gsap.to(cta, { autoAlpha: show ? 1 : 0, y: show ? 0 : 12, duration: .3, ease: 'out' }); }
   }
@@ -110,9 +111,10 @@
     load(0).then(paint);
   }
   function craveScroll() {
+    setProgress(0);
     ScrollTrigger.create({ trigger: crave, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), scrub: .6, onUpdate: s => setProgress(s.progress) });
     const words = SplitText.create('.crave-title', { type: 'words', mask: 'words' });
-    gsap.fromTo(words.words, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: 'out', stagger: { each: .09, ease: 'power2.out' }, scrollTrigger: { trigger: crave, start: 'top 65%' } });
+    gsap.fromTo(words.words, { yPercent: 115, rotate: -5, opacity:0 }, { yPercent: 0, rotate:0, opacity:1, duration: .85, ease: 'out', stagger: { each: .09, ease: 'power2.out' }, scrollTrigger: { trigger: crave, start: 'top 65%' } });
     crave._split = words;
   }
 
@@ -120,6 +122,7 @@
   const SIZES = [{ id: 's', cm: 25, d: -3000, sc: .78 }, { id: 'm', cm: 30, d: 0, sc: .89 }, { id: 'l', cm: 35, d: 4000, sc: 1 }];
   const CRUSTS = [{ id: 'classic', p: 0 }, { id: 'thin', p: 0 }, { id: 'stuffed', p: 2000 }];
   const EXTRAS = [{ id: 'cheese', p: 1500 }, { id: 'pepperoni', p: 1500 }, { id: 'chicken', p: 2000 }, { id: 'mushroom', p: 1000 }, { id: 'olive', p: 1000 }, { id: 'chili', p: 500 }, { id: 'basil', p: 500 }];
+  window.pizzaOptions={SIZES,CRUSTS,EXTRAS,TS};
   const st = { base: 'margherita', size: 'l', crust: 'classic', extras: new Set(), qty: 1 };
   const stage = $('.bx-stage'), form = $('#bx-form'), img = $('#bx-img');
   // wrap the photo: outer spins forever, the photo itself handles swaps

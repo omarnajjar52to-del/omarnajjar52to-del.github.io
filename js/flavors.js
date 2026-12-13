@@ -176,7 +176,7 @@
   const step = d => go((idx + d + FL.length) % FL.length, d, true);
   $('#flv-next').addEventListener('click', () => step(1));
   $('#flv-prev').addEventListener('click', () => step(-1));
-  $('#flv-add').addEventListener('click', e => APP && APP.addToCart(FL[idx].key, 1, pizzaImg));
+  $('#flv-add').addEventListener('click', e => APP && APP.openItem(FL[idx].key));
   $('#flv-more').addEventListener('click', () => APP && APP.openItem(FL[idx].key));
   $('#menu-cta')?.addEventListener('click', () => APP && APP.openCart());
   let sx = null, sy = null;
@@ -218,7 +218,7 @@
       p.querySelector('.hz-tags').replaceChildren(...ingr.split('|').map(x => { const li = document.createElement('li'); li.textContent = x; return li; }));
       p.querySelector('.hz-price').textContent = money(MENU[f.key].price);
       const b = p.querySelector('.pill'); b.textContent = t('add'); b.setAttribute('aria-label', `${t('add')}: ${name}`);
-      b.addEventListener('click', () => APP && APP.addToCart(f.key, 1, p.querySelector('.hz-pizza img')));
+      b.addEventListener('click', () => APP && APP.openItem(f.key));
       p.querySelector('img').src = TOP(f.key);
       track.append(p);
     });
@@ -241,6 +241,8 @@
       const max = $('#hz-track').scrollWidth - innerWidth, y = st.start + (panel.offsetLeft / max) * (st.end - st.start);
       window.FORNO_LENIS ? window.FORNO_LENIS.scrollTo(y, { immediate: true }) : scrollTo(0, y);
     });
+    gsap.from('.quarters img',{scale:1.5,rotation:0,opacity:0,duration:1,stagger:.09,ease:'expo.out',scrollTrigger:{trigger:'#lineup',start:'top 72%'}});
+    gsap.fromTo('.quarters',{rotation:-18},{rotation:14,ease:'none',scrollTrigger:{trigger:'#lineup',start:'top bottom',end:'+=160%',scrub:1}});
     gsap.from('.hz-big span', { yPercent: 100, opacity: 0, stagger: .12, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#lineup', start: 'top 70%' } });
   }
 

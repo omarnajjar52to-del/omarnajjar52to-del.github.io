@@ -52,7 +52,7 @@
       add.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
       add.append(el('span', null, T().add));
       add.setAttribute('aria-label', T().addTo(name));
-      add.addEventListener('click', () => addToCart(key, 1, add));
+      add.addEventListener('click', () => p.category==='pizza'?openItem(key):addToCart(key, 1, add));
       card.append(open, plate, body, add);
       grid.append(card);
     }
@@ -69,6 +69,69 @@
 
   /* ---------- Item dialog ---------- */
   const itemDialog = $('#item-dialog');
+  let choice;
+  function customUI(){
+    const host=$('#personal');
+    host.replaceChildren();
+    host.hidden=MENU[itemKey].category!=='pizza';
+    if(host.hidden)return;
+    const {SIZES,CRUSTS,EXTRAS,TS}=window.pizzaOptions, labels=TS[lang];
+    const ar=lang==='ar';
+    host.append(el('h3',null,ar?'اصنع بيتزتك':'Make it yours'));
+    function group(title,field,items){
+      const fs=el('fieldset',field);
+      fs.append(el('legend',null,title));
+      items.forEach(({id,name,price,photo})=>{
+        const multi=choice[field] instanceof Set;
+        const label=el('label'),input=el('input');
+        input.type=multi?'checkbox':'radio';input.name='personal-'+field; input.value=id;
+        input.checked=multi?choice[field].has(id):choice[field]===id;
+        input.onchange=()=>{
+          if(multi) choice[field][input.checked?'add':'delete'](id);
+          else choice[field]=id;
+          updatePrice();
+        };
+        label.append(input);
+        if(photo){const pic=el('img');pic.src='assets/'+photo+'.webp';pic.alt='';label.append(pic)}
+        label.append(el('span',null,name));
+        if(price)label.append(el('small',null,(price>0?'+':'')+money(price)));
+        fs.append(label);
+      });
+      host.append(fs);
+    }
+    group(labels.stSize,'size',SIZES.map(s=>({id:s.id,name:labels.sizes[s.id]+' '+s.cm+(ar?' سم':' cm'),price:s.d})));
+    group(labels.stCrust,'crust',CRUSTS.map(c=>({id:c.id,name:labels.crusts[c.id],price:c.p})));
+    group(ar?'المكونات · ألغِ تحديد ما لا تريده':'Ingredients · uncheck to remove','keep',info(itemKey)[2].split('|').map((name,id)=>({name,id})));
+    group(labels.stExtra,'extras',EXTRAS.map(x=>({id:x.id,name:labels.extras[x.id],photo:x.id,price:x.p})));
+  }
+  function unitPrice(){
+    const base=MENU[itemKey].price;
+    if(MENU[itemKey].category!=='pizza')return base;
+    const {SIZES,CRUSTS,EXTRAS}=window.pizzaOptions;
+    return base+SIZES.find(i=>i.id===choice.size).d+CRUSTS.find(i=>i.id===choice.crust).p+EXTRAS.reduce((n,x)=>n+(choice.extras.has(x.id)?x.p:0),0);
+  }
+  function updatePrice(){
+    $('#qty-out').value=qty;
+    $('#item-add').textContent=T().addN(qty)+' · '+money(unitPrice()*qty);
+  }
+  function selectedKey(){
+    const p=MENU[itemKey],c=choice;
+    if(p.category!=='pizza')return itemKey;
+    const {SIZES,TS}=window.pizzaOptions;
+    const removed=p.en[2].split('|').map((_,i)=>i).filter(i=>!c.keep.has(i));
+    if(!removed.length&&!c.extras.size&&c.size==='m'&&c.crust==='classic')return itemKey;
+    const extra=[...c.extras].sort();
+    const key='c_p'+itemKey+'z'+c.size+c.crust+'z'+removed.join('x')+'z'+extra.join('x');
+    const result={category:'custom',hidden:true,image:p.image,price:unitPrice()};
+    for(const l of ['ar','en']){
+      const t=TS[l],names=p[l][2].split('|');
+      const d=[SIZES.find(s=>s.id===c.size).cm+(l==='ar'?' سم':' cm'),t.crusts[c.crust],...removed.map(i=>(l==='ar'?'بدون ':'No ')+names[i]),...extra.map(x=>'+ '+t.extras[x])];
+      result[l]=[p[l][0]+' '+t.yours,d.join(' · '),d.join('|')];
+    }
+    MENU[key]=result; store.set('forno-custom',{...store.get('forno-custom',{}),[key]:result});
+    return key;
+  }
+  function labelFor(k){return info(k)[0]+(MENU[k].category==='custom'?' — '+info(k)[1]:'')}
   function renderItem() {
     if (!itemKey) return;
     const [name, desc, ingr] = info(itemKey);
@@ -76,13 +139,15 @@
     $('#item-cat').textContent = T().categories[MENU[itemKey].category];
     $('#item-name').textContent = name; $('#item-desc').textContent = desc;
     const ul = $('#item-ingredients'); ul.replaceChildren(...ingr.split('|').map(x => el('li', null, x)));
-    $('#qty-out').value = qty;
-    $('#item-add').textContent = `${T().addN(qty)} · ${money(MENU[itemKey].price * qty)}`;
+    ul.hidden=MENU[itemKey].category==='pizza';ul.previousElementSibling.hidden=ul.hidden;
+    customUI();
+    updatePrice();
+
   }
-  function openItem(key) { itemKey = key; qty = 1; renderItem(); itemDialog.showModal(); }
-  $('#qty-minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); renderItem(); });
-  $('#qty-plus').addEventListener('click', () => { qty = Math.min(30, qty + 1); renderItem(); });
-  $('#item-add').addEventListener('click', () => { addToCart(itemKey, qty, $('#item-img')); itemDialog.close(); });
+  function openItem(key) { itemKey = key; qty = 1; choice={size:'m',crust:'classic',extras:new Set(),keep:new Set(info(key)[2].split('|').map((_,i)=>i))}; renderItem(); itemDialog.showModal(); itemDialog.scrollTop=0; }
+  $('#qty-minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); updatePrice(); });
+  $('#qty-plus').addEventListener('click', () => { qty = Math.min(30, qty + 1); updatePrice(); });
+  $('#item-add').addEventListener('click', () => { addToCart(selectedKey(), qty, $('#item-img')); itemDialog.close(); });
 
   /* ---------- Cart ---------- */
   const drawer = $('#cart-drawer'), toast = $('#toast');
@@ -110,7 +175,7 @@
       const row = el('div', 'cart-line');
       const im = el('img'); im.src = img(key, true); im.alt = '';
       const main = el('div', 'cart-main');
-      main.append(el('strong', null, info(key)[0]), el('span', null, money(MENU[key].price * q)));
+      main.append(el('strong', null, labelFor(key)), el('span', null, money(MENU[key].price * q)));
       const ctr = el('div', 'stepper');
       const minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', `${T().minus}: ${info(key)[0]}`); minus.onclick = () => changeQty(key, -1);
       const plus = el('button', null, '+'); plus.type = 'button'; plus.setAttribute('aria-label', `${T().plus}: ${info(key)[0]}`); plus.onclick = () => changeQty(key, 1);
@@ -135,7 +200,7 @@
     for (const o of history.slice(0, 8)) {
       const d = el('div', 'history-item');
       d.append(el('strong', null, new Date(o.date).toLocaleString(T().locale, { dateStyle: 'medium', timeStyle: 'short' })),
-        el('span', null, o.items.map(([k, q]) => `${q} × ${MENU[k]?.[lang][0] || k}`).join(lang === 'ar' ? '، ' : ', ')),
+        el('span', null, o.items.map(([k, q]) => `${q} × ${MENU[k]?labelFor(k):k}`).join(lang === 'ar' ? '، ' : ', ')),
         el('b', null, money(o.total)));
       list.append(d);
     }
@@ -159,7 +224,7 @@
     const t = T();
     const text = [
       `FORNO · ${new Date(order.date).toLocaleString(t.locale)}`,
-      ...items.map(([k, q]) => `${q} × ${info(k)[0]} — ${money(MENU[k].price * q)}`),
+      ...items.map(([k, q]) => `${q} × ${labelFor(k)} — ${money(MENU[k].price * q)}`),
       `${t.total}: ${money(total)}`, `${t.name}: ${order.name}`, `${t.phone}: ${order.phone}`,
       `${t.method}: ${method === 'delivery' ? t.delivery : t.pickup}`,
       order.address && `${t.address}: ${order.address}`, order.notes && `${t.notes}: ${order.notes}`
